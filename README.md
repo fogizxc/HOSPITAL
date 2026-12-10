@@ -4,8 +4,8 @@ This repository is the product, architecture, domain, workflow, database, API, i
 
 **Owner authorization (10 December 2026): Phase 1 — Platform Foundation is authorized to begin. This repository still has no production application code. The 178-screen Stitch export is a static design reference; implement only the phase-gated scope in AGENT_START_HERE.md.**
 
-## Verified repository snapshot
-- **161 Markdown files** on main at commit 0ac221b36397132707accb0bbbc7c115164056bc.
+## Original engineering baseline snapshot (historical commit)
+- The initial engineering expansion contained 161 Markdown files at commit 0ac221b36397132707accb0bbbc7c115164056bc. Subsequent commits add Stitch handoff, coding-agent instructions, Phase 1 contracts and readiness reports; the historical count is not the current repository file count.
 - Core outpatient, Emergency FIFO, Prescription-to-Pharmacy, no-Pharmacy handover, multi-device fingerprint attendance, finance, diagnostics and hospital specialty scopes documented.
 - Database, API, integration, security, testing, deployment and operations standards included.
 - The previous page inventory and 14 initial page-spec records remain from earlier commits; no new frontend page specifications or Stitch designs were added in the engineering-documentation expansion.
