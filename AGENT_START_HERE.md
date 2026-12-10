@@ -44,7 +44,7 @@ Build Lumora Healthcare as one configurable, multi-tenant healthcare SaaS platfo
 8. Implement OIDC Authorization Code + PKCE, server-side session lifecycle, CSRF and /me.
 9. Implement tenant/branch resolution, memberships, RBAC and entitlement policies.
 10. Implement organization/branch/department/invitation/audit APIs.
-11. Implement the Phase 1 UI shell and exact Phase 1 pages from PAGE_IMPLEMENTATION_MAP.csv.
+11. Implement the Phase 1 UI shell and exact Phase 1 pages from PAGE_IMPLEMENTATION_MAP.md.
 12. Run tests, prepare a synthetic-data demo and provide evidence for owner review.
 
 ## Stop conditions
