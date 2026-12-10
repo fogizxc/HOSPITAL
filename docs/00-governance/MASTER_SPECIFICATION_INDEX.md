@@ -156,5 +156,18 @@ Also read docs/02-architecture/DEPLOYMENT_AND_ENVIRONMENTS.md and NON_FUNCTIONAL
 - TECHNICAL_DECISION_RECORD_TEMPLATE.md
 - TECHNICAL_DECISIONS/ADR-0001 through ADR-0008
 
-## Frontend later
-docs/05-ui-stitch contains theme and prior page-planning references. Page-by-page frontend requirements, Stitch designs and exports are deliberately a separate later workstream. Do not expand or implement frontend scope during engineering-documentation work.
+## Frontend design and implementation
+- design.md — Lumora design system, interaction constraints and frontend handoff.
+- docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.md — phase assignment for all 178 screens.
+- docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.csv — exact screen-to-route/role/entitlement/API mapping in the coding-agent start pack; keep it in sync with SCREEN_MANIFEST.csv.
+- The Stitch ZIP is a static HTML prototype, not production UI code or a backend implementation.
+
+## Coding-agent start and Phase 1
+- AGENT_START_HERE.md — mandatory coding-agent entry point and current authorization.
+- docs/09-delivery/TECH_STACK_DECISION.md — selected initial stack and deferred infrastructure decisions.
+- docs/01-product/FIRST_RELEASE_SCOPE_AND_EXECUTION_DEFAULTS.md — initial release scope and phase coding defaults.
+- docs/09-delivery/PHASE_1_BUILD_BRIEF.md and PHASE_1_TASK_BACKLOG.md — Phase 1 scope, acceptance criteria and task order.
+- docs/05-database/PHASE_1_DATABASE_BASELINE.md — Phase 1 persistence and RLS contract.
+- docs/06-api/PHASE_1_API_CONTRACT.md — Phase 1 API semantics.
+
+Phase 1 only is authorized immediately. Later phases require Definition of Done evidence and explicit owner authorization.
