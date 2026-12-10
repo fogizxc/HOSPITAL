@@ -24,4 +24,4 @@ Use { data, meta: { requestId, version } }. Error envelope uses { error: { code,
 ## Each OpenAPI operation must define
 Operation ID; method/path; auth/cookie/CSRF; permission and entitlement; tenant/branch scope; path/query/header/body schema; response schemas and examples; validation and stable errors; idempotency/concurrency; state transitions; audit event; emitted events; pagination; rate limits; version/deprecation policy; automated tests.
 
-The full OpenAPI 3.1 file must be committed at docs/06-api/openapi.phase1.yaml and generate the frontend client. Do not maintain duplicate hand-written API interfaces.
+A Phase 1 OpenAPI 3.1 baseline is committed at docs/06-api/openapi.phase1.yaml. The coding agent must review it against the domain specifications, complete any missing schemas/error cases and contract tests, then generate the frontend client. Do not maintain duplicate hand-written API interfaces.
