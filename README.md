@@ -65,3 +65,14 @@ CONFIRMED = owner-stated/approved requirement. PROPOSED = architecture recommend
 
 ## No-guessing rule
 When a field, workflow, legal interpretation, threshold, provider, hardware model or technology choice is absent or OPEN, the agent must stop the affected implementation slice, identify the gap and request a decision. It must not invent a value to make code compile.
+
+
+## Frontend design and readiness handoff
+
+The Stitch screen export is a static prototype reference. See:
+
+- [design.md](design.md) — shared visual system, screen scope, component rules, workflow constraints and frontend handoff.
+- [Backend and integration readiness audit](docs/12-operations/BACKEND_INTEGRATION_READINESS.md) — repository/export evidence, contract gaps and verification programme.
+- [Production readiness audit](docs/12-operations/PRODUCTION_READINESS_AUDIT.md) — current NO-GO assessment and evidence required for release.
+
+The source HTML export is not a production frontend and is not connected to a backend. Store the reviewed Stitch ZIP under the design export location when it is added to the repository; its presence alone does not change backend or production readiness.
