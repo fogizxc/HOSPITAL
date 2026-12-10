@@ -32,7 +32,7 @@ Use separate migration/runtime DB roles. Tenant RLS must deny rows when tenant c
 - GET /api/v1/entitlements; privileged organization grant/revoke endpoints.
 - GET /api/v1/audit-events.
 
-Convert docs/06-api/PHASE_1_API_CONTRACT.md into OpenAPI 3.1 YAML with request/response schemas, examples, security, permission, scope, validation, error codes, idempotency and audit side effects before implementing controllers.
+Review and complete the committed docs/06-api/openapi.phase1.yaml against docs/06-api/PHASE_1_API_CONTRACT.md and domain specs. Add contract validation and generated client types before implementing controllers. Do not create undocumented endpoints.
 
 ## Security acceptance criteria
 - OIDC state, nonce, issuer, audience and PKCE validation.
