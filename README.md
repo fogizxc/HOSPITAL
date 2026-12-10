@@ -1,67 +1,57 @@
-# Lumora Healthcare
+# Lumora Healthcare — Specification Repository
 
-Documentation-first specification repository for the Lumora Healthcare platform.
+This repository is the authoritative product and engineering specification for Lumora Healthcare. It is intentionally documentation-first. It does not contain production application code or approved Stitch designs yet.
 
-> **Purpose:** Define the product, workflows, system architecture, data contracts, page inventory, Stitch design hand-off, quality gates and phased delivery plan before production implementation begins.
+## Current readiness
+- Requirements/architecture foundation: created, then audited and expanded.
+- Core outpatient flow: specified at workflow level.
+- Emergency queue: specified at workflow level with FIFO.
+- Fingerprint attendance: specified at module and device-integration level.
+- Page inventory: created; **individual page specifications are not yet complete**.
+- Stitch designs: **not yet created/approved**.
+- Physical database schema and migrations: **not yet approved**.
+- Detailed versioned API contracts: **not yet complete**.
+- Production readiness: **NOT READY**.
 
-## Current status
+Do not use this repository as permission to start building every module. Follow AGENTS.md and phase gates.
 
-- **Stage:** Requirements and architecture specification.
-- **Production code:** Not started in this repository.
-- **UI designs:** To be created in Stitch after the page inventory and page specifications are approved.
-- **Implementation:** Must not begin until the relevant phase has an approved specification and design.
+## Required reading order
+1. AGENTS.md
+2. docs/00-governance/PRODUCT_CHARTER.md
+3. docs/00-governance/DECISION_REGISTER.md
+4. docs/00-governance/DOCUMENTATION_COMPLETENESS_AUDIT.md
+5. docs/00-governance/OPEN_DECISIONS_AND_BLOCKERS.md
+6. Relevant workflow and module spec
+7. Relevant page specification and approved Stitch reference
+8. Relevant architecture, data and API contracts
+9. Phase-specific tests and release gate
 
-## Start here
+## Confirmed rules
+- One configurable multi-tenant platform.
+- Patient ID and record are organization-specific; phone is not identity.
+- No AI clinical interpretation, diagnosis, recommendation, prescription authoring or autonomous triage.
+- An assigned appointment appears automatically in the correct doctor's queue.
+- Emergency waiting appointments appear above routine waiting appointments. Multiple emergencies are FIFO by server-recorded emergency queue-entry time: first remains #1, next becomes #2.
+- A new emergency does not automatically interrupt a consultation already in progress.
+- Only a doctor-signed eligible prescription may auto-route to an active, configured in-house Pharmacy.
+- Without integrated Pharmacy, Doctor/Front Desk hand over signed prescription and consultation documents; no Pharmacy order, bill or stock movement is created.
+- Consultation and Pharmacy invoices are separate records.
+- Multiple fingerprint terminals per org/branch are supported.
+- Documents must wrap and paginate without overlap or illegible shrinking.
+- Tenant, branch, user permission and module entitlement are validated server-side.
 
-1. Agent operating contract — AGENTS.md
-2. Product charter — docs/00-governance/PRODUCT_CHARTER.md
-3. Decision register — docs/00-governance/DECISION_REGISTER.md
-4. Requirements traceability — docs/00-governance/REQUIREMENTS_TRACEABILITY.md
-5. System architecture — docs/02-architecture/SYSTEM_ARCHITECTURE.md
-6. Outpatient master workflow — docs/03-workflows/OUTPATIENT_MASTER_WORKFLOW.md
-7. Emergency queue priority — docs/03-workflows/APPOINTMENT_QUEUE_AND_EMERGENCY_PRIORITY.md
-8. Page inventory — docs/05-ui-stitch/PAGE_INVENTORY.md
-9. Stitch workflow — docs/05-ui-stitch/STITCH_WORKFLOW_AND_HANDOFF.md
-10. Phase roadmap and release gates — docs/09-delivery/PHASE_ROADMAP.md
+## Directory map
+- docs/00-governance — charter, decisions, traceability, completeness and blockers.
+- docs/01-product — organization profiles, modules, roles, subscriptions.
+- docs/02-architecture — system, tenancy/security, domain model, events, NFR, deployment, threat model, observability.
+- docs/03-workflows — outpatient, appointment, emergency queue, clinical, Pharmacy, billing, documents and exceptions.
+- docs/03-modules — Front Desk, diagnostics, attendance and hospital module scopes.
+- docs/04-integrations — biometric devices, payments, WhatsApp.
+- docs/05-ui-stitch — design system, page inventory, page specifications and Stitch hand-off.
+- docs/06-data — conceptual model and migration/schema requirements.
+- docs/07-api — API standards and concrete contracts.
+- docs/08-quality — tests, security matrix, release gates and operations runbooks.
+- docs/09-delivery — phase roadmap and definition of done.
 
-## Core confirmed requirements
-
-- One configurable, multi-tenant platform for clinics, polyclinics, diagnostic centres and hospitals.
-- Each organization maintains its own patient record and unique patient ID. Phone number is a searchable contact field, not the patient identity.
-- No AI clinical interpretation, diagnosis, recommendations or automated clinical decisions.
-- Doctor appointments appear in the assigned doctor's queue automatically.
-- Emergency appointments are pinned above routine waiting patients. Multiple emergency patients are ordered FIFO by emergency-queue entry time unless an authorized human explicitly changes priority; all overrides are audited.
-- Doctor must review and sign a prescription before it can be routed to an integrated Pharmacy.
-- If Pharmacy is enabled and configured for the branch, the signed medicine order is automatically handed to Pharmacy. Otherwise, Doctor/Front Desk can hand over the signed prescription and applicable consultation documents.
-- Consultation charges and Pharmacy charges are separate financial concepts. Payment timing and combined-vs-separate checkout remain explicit decision items.
-- Multiple fingerprint attendance terminals can be registered per organization/branch; raw biometric templates should remain on compatible devices where feasible.
-- Professional documents must paginate, wrap and print correctly. No overlap or forced tiny text.
-- All tenant isolation, role permissions and module entitlements are enforced server-side.
-- Every implementation phase has acceptance tests and an approval gate.
-
-## Repository structure
-
-- docs/00-governance/ — product governance, decisions and traceability.
-- docs/01-product/ — scope, organizations, roles and module catalog.
-- docs/02-architecture/ — architecture, tenancy, domain model, events, security.
-- docs/03-workflows/ — end-to-end workflows, queues, prescriptions, Pharmacy, billing and exceptions.
-- docs/04-integrations/ — fingerprint devices, payments and messaging.
-- docs/05-ui-stitch/ — design system, full page inventory, templates and Stitch hand-off.
-- docs/06-data/ — logical data model and data lifecycle.
-- docs/07-api/ — API and event contracts.
-- docs/08-quality/ — test strategy, acceptance criteria and release gates.
-- docs/09-delivery/ — phase roadmap and operating model.
-
-## How decisions are represented
-
-Each requirement is marked as one of:
-- **CONFIRMED** — explicitly requested or accepted by the product owner.
-- **PROPOSED** — a recommended design that still needs approval.
-- **OPEN** — must be decided before the affected phase is implemented.
-- **CONSTRAINT** — a non-negotiable safety, security or integrity rule.
-
-Do not convert OPEN or PROPOSED items into assumed product behavior.
-
-## Contribution rule
-
-Read AGENTS.md and the relevant specifications before changing anything. Update documentation first when requirements or architecture change. Never silently alter a CONFIRMED requirement.
+## Status labels
+CONFIRMED = owner-stated/approved. PROPOSED = recommendation not yet approved. OPEN = decision required. CONSTRAINT = must not be violated. DEFERRED = intentionally out of current release.

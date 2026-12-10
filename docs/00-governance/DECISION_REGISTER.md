@@ -11,9 +11,9 @@ The register is authoritative. Add a dated change record for each owner decision
 | DEC-005 | Front Desk entry | CONFIRMED | Standard outpatient flow starts at Front Desk |
 | DEC-006 | Doctor queue | CONFIRMED | Appointment appears automatically for assigned doctor |
 | DEC-007 | Emergency priority | CONFIRMED | Emergency waiting entries above routine waiting entries |
-| DEC-008 | Multiple emergency order | CONFIRMED | FIFO by emergency queue-entry timestamp; first remains #1, next is #2 |
-| DEC-009 | Emergency override | PROPOSED | Authorized human override with reason and audit; owner/clinical approval required |
-| DEC-010 | Active consultation | PROPOSED | Do not forcibly interrupt; alert doctor and keep emergency at top of waiting list |
+| DEC-008 | Emergency queue insertion/order | CONFIRMED | When an appointment/visit is created or marked as Emergency for a doctor, create/activate its queue entry immediately; Emergency entries are FIFO by server-recorded queue-entry time. First stays #1, next becomes #2 |
+| DEC-009 | Emergency override | PROPOSED | Authorized human override with reason and audit; owner/clinical governance approval required |
+| DEC-010 | Active consultation | PROPOSED | Do not forcibly interrupt; alert doctor and keep Emergency at top of waiting list |
 | DEC-011 | Prescription signature | CONSTRAINT | Unsigned prescription cannot route to Pharmacy |
 | DEC-012 | Pharmacy optionality | CONFIRMED | Entitlement and configured branch destination determine availability |
 | DEC-013 | Pharmacy hand-off | CONFIRMED | Signed eligible prescription routes automatically to in-house Pharmacy |
