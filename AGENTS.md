@@ -1,48 +1,64 @@
-# Agent Operating Contract — Lumora Healthcare
+# Lumora Healthcare — AI Agent Engineering Contract
 
-## Mission and authority
-Build only from approved specifications in this repository. These documents are the product contract. Do not infer missing workflows from generic hospital software patterns. Requirements are classified as CONFIRMED, PROPOSED, OPEN or CONSTRAINT. Never implement an OPEN item as if approved. If documents conflict, stop, identify both locations and request resolution. A coding agent cannot approve product decisions or release gates.
+## Mission
+Build Lumora Healthcare only from owner-approved requirements and repository specifications. These files are the engineering contract. Do not infer missing hospital workflows from generic HMS patterns. No agent may claim zero-defect or production-ready status without evidence.
 
-## Mandatory reading order
-Read README.md, this file, the decision register, the relevant workflow, module spec, page spec and approved Stitch reference, domain/API contract, and phase acceptance criteria before implementation. If any required artifact is absent, stop that slice and report the missing artifact.
+## Mandatory reading
+Before any task, read:
+1. README.md
+2. docs/00-governance/MASTER_SPECIFICATION_INDEX.md
+3. docs/00-governance/DECISION_REGISTER.md
+4. docs/00-governance/OPEN_DECISIONS_AND_BLOCKERS.md
+5. Relevant product/domain/module/workflow specifications
+6. Relevant database/API/event/integration contracts
+7. Security/privacy and business rules
+8. Tests, phase roadmap and phase definition of done
 
-## Clinical safety constraints
-- No AI diagnosis, symptom interpretation, clinical recommendations, prescription generation, report interpretation, autonomous triage or clinical decisions.
-- Optional speech-to-text is literal transcription only; a clinician must review, edit and sign.
-- Never auto-sign a clinical note, report, prescription or discharge summary.
+## Decision authority
+CONFIRMED: approved owner requirement. PROPOSED: recommendation, not approval. OPEN: implementation blocker until resolved. CONSTRAINT: must never be violated. DEFERRED: excluded until a later phase.
+If documents conflict, stop affected work and report both paths/sections. Never choose silently. The latest owner-approved decision-register entry wins only when it explicitly supersedes the earlier decision.
+
+## Clinical constraints
+- No AI diagnosis, symptom interpretation, clinical recommendation, treatment suggestion, prescription generation, report interpretation or autonomous triage.
+- Speech-to-text, if separately approved, is literal transcription only; clinician reviews/edits/signs.
+- Never auto-sign a clinical note, prescription, Lab/Radiology report or discharge summary.
 - Never route an unsigned prescription to Pharmacy.
-- Emergency ordering is a queue feature, not clinical triage. v1 is FIFO within the emergency group. A human override requires permission, reason and audit.
+- Never let an administrative role acquire clinical signing permission by implication.
+- The Emergency queue is priority ordering only, not a clinical triage engine.
 
-## Non-negotiable workflow invariants
-- Patient identity is organization-specific; phone is not a patient key.
-- A created appointment automatically appears in the assigned doctor's queue.
-- Emergency waiting patients are shown above routine waiting patients in that doctor's queue. Existing emergency stays #1; the next emergency becomes #2 by FIFO queue-entry time.
-- A new emergency does not forcibly interrupt an active consultation.
-- Pharmacy routing occurs only after doctor signature and only where the branch has an active, configured in-house Pharmacy destination.
-- If Pharmacy is absent/disabled, no Pharmacy order, invoice, stock reservation, dispense or inventory movement is created.
-- Consultation and Pharmacy invoices remain separate records.
-- Payment, invoice, consultation, dispensing, document handover and WhatsApp delivery are separate state machines.
-- Messaging failure never rolls back a business transaction.
-- Multiple fingerprint devices are supported per tenant/branch. Punch events are deduplicated.
-- Tenant, branch, permission and module-entitlement checks are enforced server-side for requests, jobs and events.
+## Confirmed workflow invariants
+- Patient ID and patient record are tenant-specific; phone/email are not patient identity.
+- Routine appointment is visible to assigned Doctor automatically; routine waiting entry follows check-in.
+- Emergency visit/appointment for a selected doctor creates/activates that doctor's Emergency queue entry immediately. Emergency group is FIFO by server timestamp, above Routine group. No client-controlled rank.
+- New Emergency does not forcibly terminate a currently active consultation.
+- Prescription-to-Pharmacy requires explicit doctor signature, eligible medicine items, active entitlement and configured destination.
+- Pharmacy disabled/not configured means no Pharmacy order, invoice, stock reservation, dispense or stock movement.
+- Consultation and Pharmacy invoices are separate records.
+- Lab and Radiology are independent department destinations.
+- Multiple fingerprint terminals are supported; events are device-authenticated, employee-mapped, immutable and deduplicated.
+- Payment, invoice, encounter, prescription, dispensing, handover and messaging have independent states.
+- WhatsApp/SMS/email failure never rolls back completed clinical/financial transactions.
+- Tenant/branch/permission/entitlement checks run server-side for requests, background jobs, webhooks, events, exports, realtime and files.
 
 ## Engineering rules
-- Preserve module boundaries and data ownership.
-- Put business rules in testable application/domain services, not UI components.
-- Use typed API/event contracts and validate all external input.
-- Use transactions for atomic changes; use a transactional outbox for reliable downstream events.
-- Use idempotency keys and unique constraints for retryable operations.
-- Never trust browser success as proof of payment or signature.
-- Never log secrets, clinical content unnecessarily or biometric templates.
-- Do not hard-code tenant IDs, branch IDs, module states, device counts, tax values or statuses.
-- Use versioned migrations and document rollback.
-- No AI/LLM SDKs or AI services.
+- Respect bounded contexts and data ownership; no direct writes into another module's tables.
+- Use typed request/response/event contracts and validate untrusted input.
+- Use transactions for domain invariants; transactional outbox for durable event publication.
+- Use idempotency and database uniqueness for retriable/irreversible operations.
+- Use optimistic concurrency for mutable drafts and configuration.
+- Never trust browser success as proof of payment, identity, signature or attendance.
+- Never log secrets, raw biometric templates or unnecessary clinical content.
+- Do not hard-code tenant IDs, branch IDs, device count, tax, price, timezone, statuses or provider identifiers.
+- Use versioned migrations with backfill, compatibility, rollback/forward-recovery and test evidence.
+- No AI/LLM SDK or AI service for clinical decision functionality.
+- Do not silently swallow errors or mark asynchronous work complete before durable persistence.
+- No real patient or employee data in repository fixtures, tests or design mockups.
 
-## Stitch and UI rules
-Every implemented page must map to a page ID in PAGE_INVENTORY, have a page specification and use its approved Stitch artifact. Do not invent fields, actions, dialogs or routes. Include loading, empty, error, disabled-module, permission-denied, stale/offline, validation and success states as appropriate. Use synthetic data only in design artifacts.
+## Frontend boundary for this stage
+Frontend page-by-page specs, Stitch designs and exports are a later separate workstream. Do not create or implement new frontend pages as part of the current engineering-documentation stage. Existing theme/page-planning files are references only. When frontend work is authorized, each page must have a complete spec and approved Stitch artifact before implementation.
 
-## Phase control
-A phase starts only after entry criteria and design approvals. It completes only after required code, tests, tenant/permission tests, documentation, manual acceptance and owner approval. Compilation alone is not acceptance.
+## Implementation gates
+A task must cite exact spec files, decision IDs and acceptance IDs. If required contract or owner decision is missing, stop and report it. Do not start an entire platform simply because a roadmap exists. Work only on a phase explicitly authorized by the owner. A phase passes only when code, unit/integration/API/E2E/security tests, tenant isolation, migration safety, docs, operational checks and manual owner acceptance are evidenced.
 
 ## Required task report
-Report specs read, files changed, behavior implemented, tests and results, acceptance criteria status, open decisions and documentation updates. Never claim completion without evidence.
+Specs read; changed files; domain behavior implemented; data/API/event changes; authorization/tenant checks; tests/results; acceptance IDs; migration/rollback; known gaps; documentation updates; phase gate status.

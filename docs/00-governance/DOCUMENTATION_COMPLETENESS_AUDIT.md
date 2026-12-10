@@ -1,60 +1,44 @@
 # Documentation Completeness Audit
 
-**Initial audit snapshot:** main commit 0e6f51248947b389a25cfcbe6853748676224893.  
-**Latest verification:** main commit 6d628f714105d8d62f08d4b4945d51678939dfab.  
-**Verification method:** recursive Git tree enumeration (not truncated), file retrieval of every file in the original 34-file baseline, review of all added specification contents, and cross-check of page IDs against individual page-spec filenames/register.
+## Purpose and interpretation
+This repository is intended to become a comprehensive engineering blueprint. This audit distinguishes files present from implementation-ready contracts. It does not claim that a file count guarantees correctness or that every open policy is resolved.
 
-## Verified repository metrics
-- Total files: **66** (all Markdown).
-- Page IDs in PAGE_INVENTORY: **167**.
-- Individual page-spec files: **14**.
-- Those 14 page specs match PAGE_INVENTORY and are all present in PAGE_SPEC_REGISTER.
-- Missing individual page specs: **153**.
-- Stitch artifacts: **0 approved/committed**.
-- Production code: **0**.
+## Documentation set added in the engineering expansion
+The repository now contains dedicated Markdown specifications for:
+- Master specification index, document control and glossary.
+- Organization configuration and multi-branch operations.
+- Architecture boundaries, tenancy, authentication, authorization, transactions, realtime queues, identifiers/time and reporting.
+- Core modules: patient, scheduling, clinical, prescriptions, Pharmacy, Lab, Radiology, IPD, Emergency/ICU, Nursing, OT, Finance, HR, attendance, inventory, insurance, documents, notifications and platform administration.
+- Specialty module scopes: dental, physiotherapy, dialysis, maternity, vaccination, blood bank, ambulance, telemedicine, dietetics, MRD, mortuary and patient portal.
+- Cross-module workflows: Emergency, prescription-to-Pharmacy, attendance-to-payroll, subscription and document handover.
+- Database standards, field dictionary, ERD requirements, constraints/indexing and migration policy.
+- API/event catalogues and API security/contract rules.
+- DICOM/PACS, fingerprint, payment, messaging, email/SMS and print/scanner integration.
+- Security/privacy, data classification, audit/access review and incident response.
+- State machines, finance, Emergency, Pharmacy stock, attendance calculation and entitlement business rules.
+- E2E scenarios, fixtures, capacity tests, CI quality gates and release criteria.
+- Backup/DR, device edge/network, environment/secrets, support, production readiness, integration runbooks and data migration/offboarding.
+- Technical decision record templates and initial ADRs.
 
-## Finding
-The repository has a substantially improved specification foundation, but it is **not a complete build specification**. It is not safe to ask a coding agent to implement the entire hospital platform from the current documents.
+## What this still does not mean
+- The presence of a domain document does not mean its every field/permission is finalized.
+- API catalogues are not full OpenAPI request/response schemas for every endpoint.
+- Logical data dictionaries are not approved executable DDL/migrations.
+- Integration documents do not certify any real hardware/provider.
+- NFR categories are not approved numeric SLOs.
+- Legal/privacy/clinical governance review is not completed by documentation.
+- Executable test suites and performance results have not been created merely by writing test plans.
+- Frontend page-by-page work and Stitch design are intentionally deferred.
 
-## Coverage now present
+## Remaining owner/engineering work before each implementation slice
+1. Resolve blocking OPEN items affecting the selected phase.
+2. Finalize physical schema/DDL/indexes/migrations for its entities.
+3. Produce complete API/event schemas and examples.
+4. Certify selected hardware/provider adapters.
+5. Approve numeric NFRs, deployment and recovery targets.
+6. Obtain clinical, security, privacy and legal review where applicable.
+7. Implement automated tests and execute them on the relevant stack.
+8. Later, separately complete frontend page specs and approved Stitch designs before UI implementation.
 
-| Area | Documents now present | Assessment |
-|---|---|---|
-| Agent rules and governance | AGENTS, charter, decision register, traceability, audit, blockers | Strong foundation |
-| Product scope | Organization/module catalogue, roles, subscription lifecycle | Initial, details remain open |
-| Architecture | System, tenancy/security, domain model, events, NFR, deployment, threat model, audit/observability | Architecture baseline, not final stack |
-| Core workflows | Outpatient, appointment lifecycle, patient identity/consent, emergency queue, consultation, Pharmacy, billing, documents, exceptions | Core flow specified; some policies open |
-| Modules | Front Desk, attendance, diagnostics, hospital operations, auth/admin, HR/shift | Module-level specs; later modules require expansion |
-| Integrations | Fingerprint, payment gateway, WhatsApp | Provider/device specifics remain open |
-| Data | Logical model and schema/migration plan | No approved physical DDL/migrations yet |
-| APIs | API standards and core API register | Draft endpoint register; final OpenAPI contracts absent |
-| UI | Page inventory, design system, template, Stitch workflow, 14 individual page specs | 153 page specs missing; no Stitch assets |
-| Quality/operations | Test strategy, security matrix, release gates, runbooks, definition of done | Strategy only; executable tests/runbooks remain |
-| Delivery | Phase roadmap | Baseline |
-
-## Critical gaps and remediation
-1. Page-level specs were missing in the initial baseline. A register and 14 critical specs are now present; **153 remain**.
-2. Stitch assets are not present. No design is falsely marked complete.
-3. API documentation includes route groups and a core endpoint register; final request/response schemas, OpenAPI and examples remain required.
-4. Logical data model and migration requirements exist; physical schema and migrations remain unapproved.
-5. NFR categories exist; numeric targets are OPEN until approved.
-6. Threat model, security matrix, audit/observability and deployment foundations exist; formal security review and environment configuration remain.
-7. Subscription lifecycle, appointment lifecycle and HR/shift policies have dedicated documents; detailed policy decisions remain open.
-8. Known page-ID inconsistencies were corrected and checked against PAGE_INVENTORY.
-
-## Remaining blockers before full-platform implementation
-- Individual page specification for every in-scope page in PAGE_INVENTORY.
-- Approved Stitch design artifacts for each page in the release.
-- Final physical schema, constraints, indexes and migrations.
-- Complete versioned OpenAPI/event schemas with examples and error cases.
-- Final integration adapter contracts for selected payment, WhatsApp and fingerprint providers/devices.
-- Approved numeric NFRs and deployment topology.
-- Clinical governance, privacy, biometric, employment, payment, tax and commercial legal review.
-- Executable automated test suites and environment-specific operations runbooks.
-- Resolution of items in OPEN_DECISIONS_AND_BLOCKERS.md.
-
-## Readiness decision
-**SPECIFICATION FOUNDATION — NOT CODE-READY FOR THE WHOLE PLATFORM.** Fourteen critical page specs are a starting batch. No page is implementation-ready until its spec, approved Stitch artifact, data/API contract and acceptance tests are linked.
-
-## Re-audit rule
-Re-run a tree/content audit after each substantial documentation or design batch and before every phase gate. Presence of a folder or a high-level overview does not mean the category is complete.
+## Readiness statement
+**Documentation foundation expanded; not a zero-mistake guarantee and not blanket authorization to build the whole platform.** Build only a phase with complete approved contracts, resolved decisions, tests and owner acceptance. Repeat the audit at each phase gate.
