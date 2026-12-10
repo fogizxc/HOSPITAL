@@ -168,6 +168,6 @@ Also read docs/02-architecture/DEPLOYMENT_AND_ENVIRONMENTS.md and NON_FUNCTIONAL
 - docs/01-product/FIRST_RELEASE_SCOPE_AND_EXECUTION_DEFAULTS.md — initial release scope and phase coding defaults.
 - docs/09-delivery/PHASE_1_BUILD_BRIEF.md and PHASE_1_TASK_BACKLOG.md — Phase 1 scope, acceptance criteria and task order.
 - docs/05-database/PHASE_1_DATABASE_BASELINE.md — Phase 1 persistence and RLS contract.
-- docs/06-api/PHASE_1_API_CONTRACT.md — Phase 1 API semantics.
+- docs/06-api/PHASE_1_API_CONTRACT.md and openapi.phase1.yaml — Phase 1 API semantics and machine-readable OpenAPI 3.1 contract.
 
 Phase 1 only is authorized immediately. Later phases require Definition of Done evidence and explicit owner authorization.
