@@ -56,9 +56,9 @@ If documents conflict, stop affected work and report both paths/sections. Never 
 
 ## Current owner authorization — 10 December 2026
 - Phase 1 (Platform Foundation) is authorized to begin immediately under AGENT_START_HERE.md and docs/09-delivery/PHASE_1_BUILD_BRIEF.md.
-- The owner has approved the 178-screen Stitch design baseline. Implement only Phase 1 pages listed in PAGE_IMPLEMENTATION_MAP.csv and the Phase 1 build brief.
+- The owner has approved the 178-screen Stitch design baseline. Implement only Phase 1 pages listed in PAGE_IMPLEMENTATION_MAP.md and the Phase 1 build brief. The detailed CSV map is included in the downloadable coding-agent start pack.
 - Phases 2–10 are mapped and prepared but remain gated. Do not start a later phase until the previous phase Definition of Done is evidenced and the owner explicitly authorizes the next phase.
-- Use design.md and docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.csv as the frontend reference. The HTML export is a static design prototype, not application code or backend behavior.
+- Use design.md and docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.md as the frontend reference. The HTML export is a static design prototype, not application code or backend behavior.
 - Do not implement all screens in one pass. Implement a working vertical slice per approved phase.
 
 ## Implementation gates
