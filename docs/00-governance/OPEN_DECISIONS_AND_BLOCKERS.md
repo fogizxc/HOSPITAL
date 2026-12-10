@@ -1,6 +1,6 @@
 # Open Decisions and Blockers
 
-This is the working decision backlog. The Decision Register is authoritative. Emergency queue insertion at Emergency appointment creation is treated as CONFIRMED in DEC-008; the remaining operational alert/override policy is still proposed/open.
+This is the working decision backlog. The Decision Register is authoritative. Emergency queue insertion at Emergency appointment creation is treated as CONFIRMED in DEC-008. Phase-specific coding defaults and explicit deferrals are recorded in docs/01-product/FIRST_RELEASE_SCOPE_AND_EXECUTION_DEFAULTS.md. Those defaults authorize safe work only within the stated phase; they do not certify legal, clinical, financial, provider or hardware decisions for production.
 
 | ID | Decision | Why it matters | Must be resolved before |
 |---|---|---|---|
