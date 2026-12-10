@@ -10,6 +10,8 @@ A user authenticates through local OIDC, creates an organization and branch, rec
 health; identity; organizations; branches; departments; memberships; authorization; entitlements; audit; configuration.
 
 ## Phase 1 frontend pages
+Use PAGE_IMPLEMENTATION_MAP.md for phase assignment. The exact 178-row CSV route/role/entitlement map and static Stitch HTML ZIP are inside the downloadable coding-agent start pack; place them at docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.csv and design/exports/lumora_healthcare_stitch_screens.zip before P1-T12. The backend and infrastructure tasks can proceed before those binary assets are committed.
+
 AUTH-01–04; GLOBAL-01–03; SA-01–05; ORG-01–05; ORG-07–10; ORG-12–14; core Administration. ORG-06 service catalogue/pricing and ORG-11 document templates are deferred to later phases. Hospital Overview core screen may serve as a neutral landing view only; do not fabricate hospital metrics.
 
 ## Data baseline
