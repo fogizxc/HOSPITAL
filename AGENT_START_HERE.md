@@ -14,7 +14,7 @@ Build Lumora Healthcare as one configurable, multi-tenant healthcare SaaS platfo
 4. docs/09-delivery/TECH_STACK_DECISION.md.
 5. docs/01-product/FIRST_RELEASE_SCOPE_AND_EXECUTION_DEFAULTS.md.
 6. docs/09-delivery/PHASE_1_BUILD_BRIEF.md and PHASE_1_TASK_BACKLOG.md.
-7. docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.csv and design.md.
+7. docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.md and design.md. The full 178-row CSV and screen ZIP are included in the downloadable coding-agent start pack; copy them into the repository's design export area before implementing Phase 1 UI.
 8. Relevant domain, database, API, security, workflow and testing specs.
 
 ## Authorization boundary
