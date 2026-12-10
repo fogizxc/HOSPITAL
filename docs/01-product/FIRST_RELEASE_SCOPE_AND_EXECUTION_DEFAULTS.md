@@ -19,7 +19,7 @@ Initial executable product scope is outpatient-first for Clinic, Polyclinic and 
 | OPEN-002 combined checkout | Separate Consultation and Pharmacy invoices; no combined checkout in MVP. | Default no combined checkout |
 | OPEN-003 dispense-before-payment | Do not implement until Pharmacy/Finance policy approved. | Deferred / OPEN |
 | OPEN-004 Emergency marker role | Implement appointment.mark_emergency; default Doctor and Front Desk roles, audited; organization may narrow permission. | Phase 4 default |
-| OPEN-005 Emergency override | No manual rank override in initial release; strict server FIFO. | MVP default |
+| OPEN-005 Emergency override | No manual rank override in initial release; strict server FIFO. | MVP coding default; OPEN remains until owner/clinical sign-off before Phase 4 |
 | OPEN-006 doctor alert | Notify assigned doctor when Emergency enters; persistent until acknowledged; no automatic escalation timer in MVP. | Phase 4 default |
 | OPEN-007 active consultation | Never terminate or auto-pause current consultation. Show alert; current encounter continues; Emergency remains next waiting entry. | Phase 4 default |
 | OPEN-008 routine order | FIFO by server checked_in_at; stable queue-entry ID tie-breaker; late check-in joins tail; no-show is explicit and authorized. | Phase 2/4 default |
@@ -34,7 +34,7 @@ Initial executable product scope is outpatient-first for Clinic, Polyclinic and 
 | OPEN-019 messaging provider/templates | No live patient messaging in Phases 1–4; provider, templates, consent and callback tested before Phase 6. | Deferred / OPEN |
 | OPEN-020 entitlement scope | Organization entitlement is upper bound; branch can enable/disable only modules granted at org level. | Phase 1 default |
 | OPEN-021 subscription grace/readonly | Phase 1 uses audited manual entitlement provisioning; no automated subscription billing/expiry lock. | Deferred |
-| OPEN-022 initial organization profiles | Clinic, Polyclinic and Hospital OPD are first release. Diagnostic Centre Phase 8; IPD and advanced modules Phase 9. | Resolved for release scope |
+| OPEN-022 initial organization profiles | Proposed first release: Clinic, Polyclinic and Hospital OPD. Diagnostic Centre Phase 8; IPD and advanced modules Phase 9. | Proposed scope default; owner sign-off required before Phase 2/8/9 |
 | OPEN-023 locale/currency/timezone | en-IN, INR and Asia/Kolkata are creation defaults; store UTC, preserve source timezone; currency explicit per org. | Coding default |
 | OPEN-024 hosting/database/storage | Dev/CI: Docker Compose + PostgreSQL 18. Production cloud/region/provider selected before staging after legal/data-residency/security/cost review. | Local resolved; production OPEN |
 | OPEN-025 SLO/RPO/RTO | No service promise yet. Measure in Phase 10; approve numerical targets before launch. | Deferred / OPEN |
