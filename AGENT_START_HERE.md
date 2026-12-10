@@ -8,14 +8,16 @@
 Build Lumora Healthcare as one configurable, multi-tenant healthcare SaaS platform. Start with Phase 1 only. Do not generate or claim a complete 178-screen production application in one pass. The repository specifications, selected stack, first-release defaults and acceptance tests are the implementation contract.
 
 ## Mandatory reading order
+Before coding, run `git pull --ff-only origin main` in the repository clone.
+
 1. AGENTS.md and README.md.
 2. docs/00-governance/MASTER_SPECIFICATION_INDEX.md.
 3. docs/00-governance/DECISION_REGISTER.md and OPEN_DECISIONS_AND_BLOCKERS.md.
-4. docs/09-delivery/TECH_STACK_DECISION.md.
+4. docs/09-delivery/TECH_STACK_DECISION.md and docs/09-delivery/TECHNICAL_DECISIONS/ADR-0009-application-stack.md.
 5. docs/06-api/openapi.phase1.yaml and docs/06-api/PHASE_1_API_CONTRACT.md.
 6. docs/01-product/FIRST_RELEASE_SCOPE_AND_EXECUTION_DEFAULTS.md.
 7. docs/09-delivery/PHASE_1_BUILD_BRIEF.md and PHASE_1_TASK_BACKLOG.md.
-8. docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.md and design.md. The full 178-row CSV and screen ZIP are included in the downloadable coding-agent start pack; copy them into the repository's design export area before implementing Phase 1 UI.
+8. docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.md and design.md. The full 178-row CSV and screen ZIP are included in the downloadable coding-agent start pack. Copy the CSV to `docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.csv` and the ZIP to `design/exports/lumora_healthcare_stitch_screens.zip` before implementing Phase 1 UI, using `GITHUB_ASSET_UPLOAD_REQUIRED.md`.
 9. Relevant domain, database, API, security, workflow and testing specs.
 
 ## Authorization boundary
@@ -39,7 +41,7 @@ Build Lumora Healthcare as one configurable, multi-tenant healthcare SaaS platfo
 2. Bootstrap the monorepo and pinned toolchain from TECH_STACK_DECISION.md.
 3. Add Docker Compose for PostgreSQL and local OIDC; commit only safe .env.example placeholders.
 4. Add fail-closed CI: frozen install, formatting/lint, typecheck, tests, migration checks and builds.
-5. Commit the Phase 1 OpenAPI contract and generate typed client contracts.
+5. Review/complete the committed Phase 1 OpenAPI contract and generate typed client contracts.
 6. Implement schema/migrations, runtime/migration DB roles, tenant constraints and RLS.
 7. Add two-organization synthetic fixtures and isolation tests.
 8. Implement OIDC Authorization Code + PKCE, server-side session lifecycle, CSRF and /me.
