@@ -159,7 +159,7 @@ Also read docs/02-architecture/DEPLOYMENT_AND_ENVIRONMENTS.md and NON_FUNCTIONAL
 ## Frontend design and implementation
 - design.md — Lumora design system, interaction constraints and frontend handoff.
 - docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.md — phase assignment for all 178 screens.
-- docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.csv — exact screen-to-route/role/entitlement/API mapping in the coding-agent start pack; keep it in sync with SCREEN_MANIFEST.csv.
+- PAGE_IMPLEMENTATION_MAP.csv — exact screen-to-route/role/entitlement/API mapping included in the downloadable coding-agent start pack; copy it into docs/05-ui-stitch/ when the ZIP is added to the repository.
 - The Stitch ZIP is a static HTML prototype, not production UI code or a backend implementation.
 
 ## Coding-agent start and Phase 1
