@@ -1,0 +1,1039 @@
+openapi: 3.1.0
+info:
+  title: Lumora Healthcare Foundation API
+  version: 1.0.0
+  description: >
+    Phase 1 platform foundation contract. Tenant, branch, permission and
+    entitlement rules are enforced by the server. Browser UI state is never
+    an authorization boundary. All example records are synthetic.
+servers:
+  - url: /api/v1
+tags:
+  - name: Health
+  - name: Identity
+  - name: Organizations
+  - name: Branches
+  - name: Memberships
+  - name: Authorization
+  - name: Entitlements
+  - name: Audit
+security:
+  - sessionCookie: []
+paths:
+  /health/live:
+    get:
+      tags: [Health]
+      operationId: getLiveness
+      security: []
+      responses:
+        '200':
+          description: Process is alive.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthResponse' }
+  /health/ready:
+    get:
+      tags: [Health]
+      operationId: getReadiness
+      security: []
+      responses:
+        '200':
+          description: Required dependencies are ready.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthResponse' }
+        '503':
+          description: Database or migration state is not ready.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+  /auth/oidc/login:
+    get:
+      tags: [Identity]
+      operationId: beginOidcLogin
+      security: []
+      parameters:
+        - in: query
+          name: returnTo
+          schema: { type: string, maxLength: 512 }
+          description: Allowlisted relative path only; external URLs are rejected.
+      responses:
+        '302':
+          description: Redirect to the configured OIDC provider after state, nonce and PKCE setup.
+        '400':
+          description: Invalid or non-allowlisted return path.
+  /auth/oidc/callback:
+    get:
+      tags: [Identity]
+      operationId: completeOidcLogin
+      security: []
+      parameters:
+        - in: query
+          name: code
+          required: true
+          schema: { type: string }
+        - in: query
+          name: state
+          required: true
+          schema: { type: string }
+      responses:
+        '302':
+          description: Validated callback; rotates session and redirects to allowlisted app path.
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+              description: HttpOnly Secure SameSite session cookie; never expose token in response body.
+        '400':
+          description: Invalid state, nonce, issuer, audience or PKCE response.
+  /auth/csrf:
+    get:
+      tags: [Identity]
+      operationId: getCsrfToken
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: CSRF synchronizer token for cookie-authenticated mutations.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CsrfResponse' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+  /me:
+    get:
+      tags: [Identity]
+      operationId: getCurrentPrincipal
+      responses:
+        '200':
+          description: Current authenticated user, memberships and current context.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CurrentPrincipalEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+  /auth/logout:
+    post:
+      tags: [Identity]
+      operationId: logoutCurrentSession
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      responses:
+        '204':
+          description: Session revoked and session cookie cleared.
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /memberships:
+    get:
+      tags: [Memberships]
+      operationId: listMyMemberships
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Memberships for the authenticated user only.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MembershipListEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+  /organizations:
+    get:
+      tags: [Organizations]
+      operationId: listOrganizations
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Organizations visible through membership or platform permission.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrganizationListEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+    post:
+      tags: [Organizations]
+      operationId: createOrganization
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+        - $ref: '#/components/parameters/IdempotencyHeader'
+      description: Platform-authorized creation; creates organization and initial audit event atomically.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateOrganizationRequest' }
+      responses:
+        '201':
+          description: Organization created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrganizationEnvelope' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /organizations/{organizationId}:
+    parameters:
+      - $ref: '#/components/parameters/OrganizationId'
+    get:
+      tags: [Organizations]
+      operationId: getOrganization
+      responses:
+        '200':
+          description: Tenant-scoped organization.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrganizationEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Organizations]
+      operationId: updateOrganization
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateOrganizationRequest' }
+      responses:
+        '200':
+          description: Updated organization.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrganizationEnvelope' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /organizations/{organizationId}/branches:
+    parameters:
+      - $ref: '#/components/parameters/OrganizationId'
+    get:
+      tags: [Branches]
+      operationId: listBranches
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Branches within the organization scope.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BranchListEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Branches]
+      operationId: createBranch
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+        - $ref: '#/components/parameters/IdempotencyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateBranchRequest' }
+      responses:
+        '201':
+          description: Branch created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BranchEnvelope' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /branches/{branchId}:
+    parameters:
+      - $ref: '#/components/parameters/BranchId'
+    get:
+      tags: [Branches]
+      operationId: getBranch
+      responses:
+        '200':
+          description: Branch in the caller's authorized organization.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BranchEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Branches]
+      operationId: updateBranch
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateBranchRequest' }
+      responses:
+        '200':
+          description: Updated branch.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BranchEnvelope' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /branches/{branchId}/departments:
+    parameters:
+      - $ref: '#/components/parameters/BranchId'
+    get:
+      tags: [Branches]
+      operationId: listDepartments
+      responses:
+        '200':
+          description: Departments for authorized branch.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DepartmentListEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Branches]
+      operationId: createDepartment
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+        - $ref: '#/components/parameters/IdempotencyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateDepartmentRequest' }
+      responses:
+        '201':
+          description: Department created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DepartmentEnvelope' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /organizations/{organizationId}/invitations:
+    parameters:
+      - $ref: '#/components/parameters/OrganizationId'
+    post:
+      tags: [Memberships]
+      operationId: createInvitation
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+        - $ref: '#/components/parameters/IdempotencyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateInvitationRequest' }
+      responses:
+        '201':
+          description: Invitation created; any one-time activation link is returned only once to authorized inviter.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvitationEnvelope' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /invitations/accept:
+    post:
+      tags: [Memberships]
+      operationId: acceptInvitation
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+        - $ref: '#/components/parameters/IdempotencyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AcceptInvitationRequest' }
+      responses:
+        '200':
+          description: Invitation consumed and membership activated atomically.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MembershipEnvelope' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /roles:
+    get:
+      tags: [Authorization]
+      operationId: listRoles
+      responses:
+        '200':
+          description: Roles visible in current organization context.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RoleListEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+    post:
+      tags: [Authorization]
+      operationId: createRole
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+        - $ref: '#/components/parameters/IdempotencyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateRoleRequest' }
+      responses:
+        '201':
+          description: Role created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RoleEnvelope' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /roles/{roleId}:
+    parameters:
+      - $ref: '#/components/parameters/RoleId'
+    patch:
+      tags: [Authorization]
+      operationId: updateRole
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateRoleRequest' }
+      responses:
+        '200':
+          description: Updated role.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RoleEnvelope' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /permissions:
+    get:
+      tags: [Authorization]
+      operationId: listPermissionCatalogue
+      responses:
+        '200':
+          description: Stable permission catalogue.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PermissionListEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+  /roles/{roleId}/permissions:
+    parameters:
+      - $ref: '#/components/parameters/RoleId'
+    put:
+      tags: [Authorization]
+      operationId: replaceRolePermissions
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReplaceRolePermissionsRequest' }
+      responses:
+        '200':
+          description: Permission assignment updated and audited.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RoleEnvelope' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /entitlements:
+    get:
+      tags: [Entitlements]
+      operationId: getEffectiveEntitlements
+      responses:
+        '200':
+          description: Effective organization and branch module states.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EntitlementListEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+  /organizations/{organizationId}/entitlements/{moduleKey}:
+    parameters:
+      - $ref: '#/components/parameters/OrganizationId'
+      - name: moduleKey
+        in: path
+        required: true
+        schema: { type: string, pattern: '^[a-z][a-z0-9._-]{1,80}$' }
+    put:
+      tags: [Entitlements]
+      operationId: setOrganizationEntitlement
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+        - $ref: '#/components/parameters/IdempotencyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SetOrganizationEntitlementRequest' }
+      responses:
+        '200':
+          description: Organization entitlement updated by platform-authorized actor.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EntitlementEnvelope' }
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /audit-events:
+    get:
+      tags: [Audit]
+      operationId: listAuditEvents
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - in: query
+          name: from
+          schema: { type: string, format: date-time }
+        - in: query
+          name: to
+          schema: { type: string, format: date-time }
+        - in: query
+          name: branchId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: action
+          schema: { type: string, maxLength: 100 }
+      responses:
+        '200':
+          description: Append-only audit events visible to authorized actor.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuditEventListEnvelope' }
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: lumora_session
+      description: Opaque server-side session cookie; HttpOnly, Secure and SameSite.
+  parameters:
+    OrganizationId:
+      name: organizationId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    BranchId:
+      name: branchId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    RoleId:
+      name: roleId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string, maxLength: 512 }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+    CsrfHeader:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      schema: { type: string, minLength: 16, maxLength: 512 }
+    IdempotencyHeader:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 16, maxLength: 128 }
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      schema: { type: string, minLength: 1, maxLength: 128 }
+  responses:
+    Unauthenticated:
+      description: Authentication required.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Forbidden:
+      description: Actor lacks permission or scope.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    NotFound:
+      description: Record not found in authorized scope.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    ValidationError:
+      description: Request validation failed.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+    Conflict:
+      description: State/version/idempotency conflict.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+  schemas:
+    Meta:
+      type: object
+      required: [requestId, version]
+      properties:
+        requestId: { type: string }
+        version: { type: integer, const: 1 }
+    HealthResponse:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [ok, not_ready] }
+        dependencies:
+          type: object
+          additionalProperties: { type: string, enum: [ok, unavailable, migrating] }
+    CsrfResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          required: [token]
+          properties: { token: { type: string } }
+        meta: { $ref: '#/components/schemas/Meta' }
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          properties:
+            code:
+              type: string
+              enum: [UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, VALIDATION_ERROR, CONFLICT, IDEMPOTENCY_CONFLICT, RATE_LIMITED, INTERNAL_ERROR]
+            message: { type: string }
+            fieldErrors:
+              type: array
+              items:
+                type: object
+                properties:
+                  field: { type: string }
+                  code: { type: string }
+                  message: { type: string }
+            requestId: { type: string }
+    UserIdentity:
+      type: object
+      required: [id, email, displayName, status]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        displayName: { type: string }
+        status: { type: string, enum: [active, disabled] }
+    Organization:
+      type: object
+      required: [id, name, code, organizationType, status, locale, timezone, currency]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string, minLength: 2, maxLength: 160 }
+        code: { type: string, pattern: '^[A-Z0-9_-]{2,32}$' }
+        organizationType: { type: string, enum: [clinic, polyclinic, hospital_opd] }
+        status: { type: string, enum: [setup, active, suspended, archived] }
+        locale: { type: string, default: en-IN }
+        timezone: { type: string, default: Asia/Kolkata }
+        currency: { type: string, pattern: '^[A-Z]{3}$', default: INR }
+        version: { type: integer, minimum: 1 }
+    Branch:
+      type: object
+      required: [id, organizationId, code, name, status]
+      properties:
+        id: { type: string, format: uuid }
+        organizationId: { type: string, format: uuid }
+        code: { type: string, pattern: '^[A-Z0-9_-]{2,32}$' }
+        name: { type: string, minLength: 2, maxLength: 160 }
+        status: { type: string, enum: [active, inactive, archived] }
+        timezone: { type: string }
+        version: { type: integer, minimum: 1 }
+    Department:
+      type: object
+      required: [id, organizationId, branchId, code, name, status]
+      properties:
+        id: { type: string, format: uuid }
+        organizationId: { type: string, format: uuid }
+        branchId: { type: string, format: uuid }
+        code: { type: string, maxLength: 32 }
+        name: { type: string, maxLength: 120 }
+        status: { type: string, enum: [active, inactive] }
+    Membership:
+      type: object
+      required: [id, organizationId, user, status]
+      properties:
+        id: { type: string, format: uuid }
+        organizationId: { type: string, format: uuid }
+        user: { $ref: '#/components/schemas/UserIdentity' }
+        status: { type: string, enum: [invited, active, suspended, revoked] }
+        roles:
+          type: array
+          items: { $ref: '#/components/schemas/Role' }
+    Role:
+      type: object
+      required: [id, key, name, scope, permissions]
+      properties:
+        id: { type: string, format: uuid }
+        key: { type: string }
+        name: { type: string }
+        scope: { type: string, enum: [platform, organization, branch] }
+        permissions:
+          type: array
+          items: { type: string }
+        version: { type: integer, minimum: 1 }
+    Permission:
+      type: object
+      required: [key, description]
+      properties:
+        key: { type: string }
+        description: { type: string }
+    Entitlement:
+      type: object
+      required: [moduleKey, organizationState, branchEnabled]
+      properties:
+        moduleKey: { type: string }
+        organizationState: { type: string, enum: [not_granted, active, suspended, expired] }
+        branchEnabled: { type: boolean }
+        validUntil: { type: [string, 'null'], format: date-time }
+    AuditEvent:
+      type: object
+      required: [id, action, targetType, result, occurredAt, requestId]
+      properties:
+        id: { type: string, format: uuid }
+        actorUserId: { type: [string, 'null'], format: uuid }
+        organizationId: { type: [string, 'null'], format: uuid }
+        branchId: { type: [string, 'null'], format: uuid }
+        action: { type: string }
+        targetType: { type: string }
+        targetId: { type: [string, 'null'] }
+        result: { type: string, enum: [success, denied, failure] }
+        reason: { type: [string, 'null'] }
+        requestId: { type: string }
+        occurredAt: { type: string, format: date-time }
+    CreateOrganizationRequest:
+      type: object
+      additionalProperties: false
+      required: [name, code, organizationType]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 160 }
+        code: { type: string, pattern: '^[A-Z0-9_-]{2,32}$' }
+        organizationType: { type: string, enum: [clinic, polyclinic, hospital_opd] }
+        locale: { type: string, default: en-IN }
+        timezone: { type: string, default: Asia/Kolkata }
+        currency: { type: string, default: INR, pattern: '^[A-Z]{3}$' }
+    UpdateOrganizationRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name: { type: string, minLength: 2, maxLength: 160 }
+        locale: { type: string }
+        timezone: { type: string }
+        currency: { type: string, pattern: '^[A-Z]{3}$' }
+    CreateBranchRequest:
+      type: object
+      additionalProperties: false
+      required: [code, name]
+      properties:
+        code: { type: string, pattern: '^[A-Z0-9_-]{2,32}$' }
+        name: { type: string, minLength: 2, maxLength: 160 }
+        timezone: { type: [string, 'null'] }
+        address: { type: [string, 'null'], maxLength: 500 }
+    UpdateBranchRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name: { type: string, minLength: 2, maxLength: 160 }
+        status: { type: string, enum: [active, inactive, archived] }
+        timezone: { type: [string, 'null'] }
+        address: { type: [string, 'null'], maxLength: 500 }
+    CreateDepartmentRequest:
+      type: object
+      additionalProperties: false
+      required: [code, name]
+      properties:
+        code: { type: string, maxLength: 32 }
+        name: { type: string, minLength: 2, maxLength: 120 }
+    CreateInvitationRequest:
+      type: object
+      additionalProperties: false
+      required: [email, roleId]
+      properties:
+        email: { type: string, format: email }
+        roleId: { type: string, format: uuid }
+        branchId: { type: [string, 'null'], format: uuid }
+        expiresInHours: { type: integer, minimum: 1, maximum: 168, default: 72 }
+    Invitation:
+      type: object
+      required: [id, email, status, expiresAt]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        status: { type: string, enum: [pending, accepted, expired, revoked] }
+        expiresAt: { type: string, format: date-time }
+        oneTimeInviteUrl:
+          type: [string, 'null']
+          description: Returned once only to the authorized inviter when no delivery provider is configured.
+    AcceptInvitationRequest:
+      type: object
+      additionalProperties: false
+      required: [token]
+      properties:
+        token: { type: string, minLength: 32, maxLength: 512 }
+    CreateRoleRequest:
+      type: object
+      additionalProperties: false
+      required: [key, name, scope]
+      properties:
+        key: { type: string, pattern: '^[a-z][a-z0-9._-]{1,80}$' }
+        name: { type: string, minLength: 2, maxLength: 100 }
+        scope: { type: string, enum: [organization, branch] }
+    UpdateRoleRequest:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name: { type: string, minLength: 2, maxLength: 100 }
+        active: { type: boolean }
+    ReplaceRolePermissionsRequest:
+      type: object
+      additionalProperties: false
+      required: [permissionKeys]
+      properties:
+        permissionKeys:
+          type: array
+          uniqueItems: true
+          maxItems: 500
+          items: { type: string }
+    SetOrganizationEntitlementRequest:
+      type: object
+      additionalProperties: false
+      required: [state, reason]
+      properties:
+        state: { type: string, enum: [active, suspended, revoked] }
+        validFrom: { type: string, format: date-time }
+        validUntil: { type: [string, 'null'], format: date-time }
+        reason: { type: string, minLength: 3, maxLength: 500 }
+    PageMeta:
+      allOf:
+        - $ref: '#/components/schemas/Meta'
+        - type: object
+          properties:
+            nextCursor: { type: [string, 'null'] }
+    CurrentPrincipalEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          required: [user, memberships]
+          properties:
+            user: { $ref: '#/components/schemas/UserIdentity' }
+            activeOrganizationId: { type: [string, 'null'], format: uuid }
+            activeBranchId: { type: [string, 'null'], format: uuid }
+            memberships:
+              type: array
+              items: { $ref: '#/components/schemas/Membership' }
+            effectivePermissionKeys:
+              type: array
+              items: { type: string }
+        meta: { $ref: '#/components/schemas/Meta' }
+    OrganizationEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/Organization' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    OrganizationListEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Organization' }
+        meta: { $ref: '#/components/schemas/PageMeta' }
+    BranchEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/Branch' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    BranchListEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Branch' }
+        meta: { $ref: '#/components/schemas/PageMeta' }
+    DepartmentEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/Department' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    DepartmentListEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Department' }
+        meta: { $ref: '#/components/schemas/PageMeta' }
+    MembershipEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/Membership' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    MembershipListEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Membership' }
+        meta: { $ref: '#/components/schemas/PageMeta' }
+    InvitationEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/Invitation' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    RoleEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/Role' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    RoleListEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Role' }
+        meta: { $ref: '#/components/schemas/PageMeta' }
+    PermissionListEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Permission' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    EntitlementEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/Entitlement' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    EntitlementListEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Entitlement' }
+        meta: { $ref: '#/components/schemas/Meta' }
+    AuditEventListEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/AuditEvent' }
+        meta: { $ref: '#/components/schemas/PageMeta' }
