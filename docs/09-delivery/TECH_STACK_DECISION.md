@@ -1,6 +1,6 @@
 # Technical Stack Decision — Lumora Healthcare
 
-**Status:** Initial implementation baseline selected by owner delegation, 10 December 2026.  
+**Status:** Phase 1 implementation baseline selected at the owner's request; see ADR-0009. Production infrastructure remains subject to pre-staging review.  
 **Architecture:** Modular monolith; TypeScript-first; API-contract-first.  
 **Deployment:** Provider-neutral local development first. Production cloud/region remains a pre-staging approval.
 
@@ -57,6 +57,9 @@ health, identity, organizations, branches, departments, memberships, authorizati
 6. Prisma operations requiring tenant context execute inside the same scoped transaction; never set pooled connection session-wide tenant state.
 7. Also enforce application-level permission/branch/entitlement checks on APIs, jobs, webhooks, exports, files and realtime.
 8. Signed clinical versions, final financial rows, stock ledger, attendance punches and audit events are append-only.
+
+## Decision record
+See [ADR-0009 — Initial Application Stack](TECHNICAL_DECISIONS/ADR-0009-application-stack.md). This baseline is for Phase 1 local/CI development; it is not production hosting or regulatory approval.
 
 ## Explicitly deferred
 - Cloud provider/region, managed DB, object storage and CDN: before staging, after legal/data-residency/security/cost review.
