@@ -2,7 +2,7 @@
 
 This repository is the product, architecture, domain, workflow, database, API, integration, security, business-rule, testing, infrastructure and operations specification for Lumora Healthcare.
 
-**This is a documentation-only engineering baseline. No production application code is authorized by the presence of these files. Frontend page-by-page work and Stitch designs are a separate later workstream.**
+**Owner authorization (10 December 2026): Phase 1 — Platform Foundation is authorized to begin. This repository still has no production application code. The 178-screen Stitch export is a static design reference; implement only the phase-gated scope in AGENT_START_HERE.md.**
 
 ## Verified repository snapshot
 - **161 Markdown files** on main at commit 0ac221b36397132707accb0bbbc7c115164056bc.
@@ -66,6 +66,10 @@ CONFIRMED = owner-stated/approved requirement. PROPOSED = architecture recommend
 ## No-guessing rule
 When a field, workflow, legal interpretation, threshold, provider, hardware model or technology choice is absent or OPEN, the agent must stop the affected implementation slice, identify the gap and request a decision. It must not invent a value to make code compile.
 
+
+## Coding-agent start instructions
+
+Start at [AGENT_START_HERE.md](AGENT_START_HERE.md). Phase 1 is authorized; later phases require acceptance and explicit owner authorization. The selected stack is in [TECH_STACK_DECISION.md](docs/09-delivery/TECH_STACK_DECISION.md), first-release defaults are in [FIRST_RELEASE_SCOPE_AND_EXECUTION_DEFAULTS.md](docs/01-product/FIRST_RELEASE_SCOPE_AND_EXECUTION_DEFAULTS.md), and Phase 1 contracts/tasks are in docs/09-delivery/.
 
 ## Frontend design and readiness handoff
 
