@@ -54,8 +54,12 @@ If documents conflict, stop affected work and report both paths/sections. Never 
 - Do not silently swallow errors or mark asynchronous work complete before durable persistence.
 - No real patient or employee data in repository fixtures, tests or design mockups.
 
-## Frontend boundary for this stage
-Frontend page-by-page specs, Stitch designs and exports are a later separate workstream. Do not create or implement new frontend pages as part of the current engineering-documentation stage. Existing theme/page-planning files are references only. When frontend work is authorized, each page must have a complete spec and approved Stitch artifact before implementation.
+## Current owner authorization — 10 December 2026
+- Phase 1 (Platform Foundation) is authorized to begin immediately under AGENT_START_HERE.md and docs/09-delivery/PHASE_1_BUILD_BRIEF.md.
+- The owner has approved the 178-screen Stitch design baseline. Implement only Phase 1 pages listed in PAGE_IMPLEMENTATION_MAP.csv and the Phase 1 build brief.
+- Phases 2–10 are mapped and prepared but remain gated. Do not start a later phase until the previous phase Definition of Done is evidenced and the owner explicitly authorizes the next phase.
+- Use design.md and docs/05-ui-stitch/PAGE_IMPLEMENTATION_MAP.csv as the frontend reference. The HTML export is a static design prototype, not application code or backend behavior.
+- Do not implement all screens in one pass. Implement a working vertical slice per approved phase.
 
 ## Implementation gates
 A task must cite exact spec files, decision IDs and acceptance IDs. If required contract or owner decision is missing, stop and report it. Do not start an entire platform simply because a roadmap exists. Work only on a phase explicitly authorized by the owner. A phase passes only when code, unit/integration/API/E2E/security tests, tenant isolation, migration safety, docs, operational checks and manual owner acceptance are evidenced.
