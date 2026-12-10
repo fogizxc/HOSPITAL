@@ -154,7 +154,7 @@ Also read docs/02-architecture/DEPLOYMENT_AND_ENVIRONMENTS.md and NON_FUNCTIONAL
 - PHASE_DEFINITION_OF_DONE.md
 - IMPLEMENTATION_WORKFLOW_FOR_AI_AGENT.md
 - TECHNICAL_DECISION_RECORD_TEMPLATE.md
-- TECHNICAL_DECISIONS/ADR-0001 through ADR-0008
+- TECHNICAL_DECISIONS/ADR-0001 through ADR-0009
 
 ## Frontend design and implementation
 - design.md — Lumora design system, interaction constraints and frontend handoff.
