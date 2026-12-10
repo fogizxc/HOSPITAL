@@ -2,15 +2,17 @@
 
 This repository is the authoritative product and engineering specification for Lumora Healthcare. It is intentionally documentation-first. It does not contain production application code or approved Stitch designs yet.
 
-## Current readiness
-- Requirements/architecture foundation: created, then audited and expanded.
+## Current readiness (verified on main)
+- Markdown files: **66**.
+- Page inventory: **167 screen IDs**.
+- Individual page specifications: **14 / 167** (8.4%).
+- Page specifications still required: **153**.
 - Core outpatient flow: specified at workflow level.
-- Emergency queue: specified at workflow level with FIFO.
+- Emergency queue: specified with immediate Emergency queue insertion and FIFO.
 - Fingerprint attendance: specified at module and device-integration level.
-- Page inventory: created; **individual page specifications are not yet complete**.
 - Stitch designs: **not yet created/approved**.
-- Physical database schema and migrations: **not yet approved**.
-- Detailed versioned API contracts: **not yet complete**.
+- Physical database schema/migrations: **not yet approved**.
+- Complete OpenAPI schemas: **not yet complete**.
 - Production readiness: **NOT READY**.
 
 Do not use this repository as permission to start building every module. Follow AGENTS.md and phase gates.
@@ -31,7 +33,7 @@ Do not use this repository as permission to start building every module. Follow 
 - Patient ID and record are organization-specific; phone is not identity.
 - No AI clinical interpretation, diagnosis, recommendation, prescription authoring or autonomous triage.
 - An assigned appointment appears automatically in the correct doctor's queue.
-- Emergency waiting appointments appear above routine waiting appointments. Multiple emergencies are FIFO by server-recorded emergency queue-entry time: first remains #1, next becomes #2.
+- Emergency appointments/visits enter the assigned doctor's queue immediately when created or marked Emergency. Emergency entries appear above routine waiting entries and are FIFO by server-recorded queue-entry time: first remains #1, next becomes #2.
 - A new emergency does not automatically interrupt a consultation already in progress.
 - Only a doctor-signed eligible prescription may auto-route to an active, configured in-house Pharmacy.
 - Without integrated Pharmacy, Doctor/Front Desk hand over signed prescription and consultation documents; no Pharmacy order, bill or stock movement is created.

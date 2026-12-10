@@ -1,11 +1,20 @@
 # Documentation Completeness Audit
 
 **Initial audit snapshot:** main commit 0e6f51248947b389a25cfcbe6853748676224893.  
-**Initial method:** recursive Git tree enumeration (not truncated), then retrieval and review of every Markdown file in that snapshot.  
-**Expansion:** additional specifications and page specs have been committed after the initial audit. See current page-spec register and README.
+**Latest verification:** main commit 6d628f714105d8d62f08d4b4945d51678939dfab.  
+**Verification method:** recursive Git tree enumeration (not truncated), file retrieval of every file in the original 34-file baseline, review of all added specification contents, and cross-check of page IDs against individual page-spec filenames/register.
+
+## Verified repository metrics
+- Total files: **66** (all Markdown).
+- Page IDs in PAGE_INVENTORY: **167**.
+- Individual page-spec files: **14**.
+- Those 14 page specs match PAGE_INVENTORY and are all present in PAGE_SPEC_REGISTER.
+- Missing individual page specs: **153**.
+- Stitch artifacts: **0 approved/committed**.
+- Production code: **0**.
 
 ## Finding
-The original repository was a useful foundation, but it was **not a complete build specification**. This audit identified and corrected gaps rather than claiming the original set was sufficient.
+The repository has a substantially improved specification foundation, but it is **not a complete build specification**. It is not safe to ask a coding agent to implement the entire hospital platform from the current documents.
 
 ## Coverage now present
 
@@ -19,35 +28,33 @@ The original repository was a useful foundation, but it was **not a complete bui
 | Integrations | Fingerprint, payment gateway, WhatsApp | Provider/device specifics remain open |
 | Data | Logical model and schema/migration plan | No approved physical DDL/migrations yet |
 | APIs | API standards and core API register | Draft endpoint register; final OpenAPI contracts absent |
-| UI | Page inventory, design system, template, Stitch workflow, page-spec register and first page specs | Not all pages have individual specs; no Stitch assets yet |
+| UI | Page inventory, design system, template, Stitch workflow, 14 individual page specs | 153 page specs missing; no Stitch assets |
 | Quality/operations | Test strategy, security matrix, release gates, runbooks, definition of done | Strategy only; executable tests/runbooks remain |
 | Delivery | Phase roadmap | Baseline |
 
-## Initial gaps and remediation
-1. **Page-level specs missing:** Added a page-spec register and detailed specs for 14 critical screens. Remaining inventory pages are explicitly NOT_STARTED.
-2. **Stitch assets missing:** No designs are falsely marked complete. Designs must be generated, reviewed and committed per page.
-3. **API contracts too generic:** Added a core API register; final request/response schemas, OpenAPI and examples still required.
-4. **Database model too conceptual:** Added schema/migration deliverables and integrity rules; physical DDL remains unapproved.
-5. **NFRs absent:** Added an NFR document, with numeric targets explicitly OPEN until approved.
-6. **Security detail absent:** Added initial threat model, security test matrix, audit/observability and deployment rules.
-7. **Subscription lifecycle absent:** Added entitlements, expiry and data-continuity rules.
-8. **Appointment scheduling rules missing:** Added appointment lifecycle and slot/queue distinction.
-9. **HR detail incomplete:** Added employee/shift/attendance policy.
-10. **Page IDs inconsistent:** Corrected known references to match PAGE_INVENTORY.
+## Critical gaps and remediation
+1. Page-level specs were missing in the initial baseline. A register and 14 critical specs are now present; **153 remain**.
+2. Stitch assets are not present. No design is falsely marked complete.
+3. API documentation includes route groups and a core endpoint register; final request/response schemas, OpenAPI and examples remain required.
+4. Logical data model and migration requirements exist; physical schema and migrations remain unapproved.
+5. NFR categories exist; numeric targets are OPEN until approved.
+6. Threat model, security matrix, audit/observability and deployment foundations exist; formal security review and environment configuration remain.
+7. Subscription lifecycle, appointment lifecycle and HR/shift policies have dedicated documents; detailed policy decisions remain open.
+8. Known page-ID inconsistencies were corrected and checked against PAGE_INVENTORY.
 
 ## Remaining blockers before full-platform implementation
-- Individual page specification for every page in PAGE_INVENTORY.
-- Approved Stitch design artifacts for each page in the relevant phase.
+- Individual page specification for every in-scope page in PAGE_INVENTORY.
+- Approved Stitch design artifacts for each page in the release.
 - Final physical schema, constraints, indexes and migrations.
 - Complete versioned OpenAPI/event schemas with examples and error cases.
-- Final integration adapter contract for selected payment, WhatsApp and fingerprint providers/devices.
+- Final integration adapter contracts for selected payment, WhatsApp and fingerprint providers/devices.
 - Approved numeric NFRs and deployment topology.
 - Clinical governance, privacy, biometric, employment, payment, tax and commercial legal review.
 - Executable automated test suites and environment-specific operations runbooks.
 - Resolution of items in OPEN_DECISIONS_AND_BLOCKERS.md.
 
 ## Readiness decision
-**SPECIFICATION FOUNDATION — NOT CODE-READY FOR THE WHOLE PLATFORM.** The first page-spec batch is useful for Stitch planning. No page is implementation-ready until its specific page spec, approved Stitch artifact, data/API contracts and acceptance tests are all linked.
+**SPECIFICATION FOUNDATION — NOT CODE-READY FOR THE WHOLE PLATFORM.** Fourteen critical page specs are a starting batch. No page is implementation-ready until its spec, approved Stitch artifact, data/API contract and acceptance tests are linked.
 
 ## Re-audit rule
 Re-run a tree/content audit after each substantial documentation or design batch and before every phase gate. Presence of a folder or a high-level overview does not mean the category is complete.

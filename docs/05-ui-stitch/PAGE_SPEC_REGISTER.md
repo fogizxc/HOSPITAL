@@ -3,6 +3,9 @@
 ## Status definitions
 NOT_STARTED: only listed in PAGE_INVENTORY. DRAFT: page spec exists but behavior/decisions still incomplete. READY_FOR_STITCH: behavior/roles/fields/states are sufficiently specified for an initial Stitch pass. IN_STITCH: design underway. APPROVED: owner approved artifact and version is recorded. DEFERRED: explicitly out of current release. BLOCKED: unresolved decision prevents design/implementation.
 
+## Coverage snapshot
+Page inventory: 167 unique screen IDs. Individual page specs: 14. Remaining: 153. This is not a completion claim; this is a work register.
+
 ## First page-spec batch
 | Page ID | Spec file | Status |
 |---|---|---|
