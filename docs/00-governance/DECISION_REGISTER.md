@@ -29,6 +29,7 @@ The register is authoritative. Add a dated change record for each owner decision
 | DEC-023 | Subscription expiry | CONSTRAINT | Retained records are not deleted |
 | DEC-024 | 0.5% commercial model | OPEN | Legal/financial review required; not implementation requirement |
 | DEC-025 | Stitch-first design | CONFIRMED | Design pages in Stitch, commit approved artifacts and specs, then implement |
+| DEC-026 | Phase 1 implementation authorization | CONFIRMED | Begin Phase 1 Platform Foundation only using AGENT_START_HERE.md and PHASE_1_BUILD_BRIEF.md. Phases 2–10 remain gated by acceptance evidence and explicit owner authorization; production deployment is not authorized. |
 
 ## Decision change record template
 Date; decision ID; old rule; new rule; approver; reason; impacted workflows/pages/entities/APIs/tests; migration impact; rollout/backward-compatibility notes.
