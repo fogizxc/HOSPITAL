@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OT-06 — Recovery · Lumora Healthcare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'healing-teal': '#0D9488',
+        'trust-blue': '#0284C7',
+        'calm-mint': '#10B981',
+        'warm-coral': '#F43F5E',
+        'soft-cloud': '#F8FAFC',
+        'border-subtle': '#E2E8F0',
+        'surface-subtle': '#F1F5F9',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+        'primary-tint': '#F2FFFC',
+        'primary-container': '#B3FFF3',
+        'on-primary-container': '#003732',
+        'primary-accessible': '#006A61',
+        'secondary-tint': '#E7F2FF',
+        'secondary-container': '#CCE5FF',
+        'on-secondary-container': '#003351',
+        'secondary-accessible': '#006398',
+        'tertiary-tint': '#F4FFF6',
+        'tertiary-container': '#BEFFDB',
+        'on-tertiary-container': '#003824',
+        'tertiary-accessible': '#006C49',
+        'error-tint': '#FFECEC',
+        'error-container': '#FFDADB',
+        'on-error-container': '#67001B',
+        'error-accessible': '#BC0B3B',
+        'light-primary': '#006A61',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#006C49',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BC0B3B',
+        'light-on-error': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F8FAFC',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'kpi': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'kpi-value': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-soft-cloud text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex bg-soft-cloud" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" onclick="toggleLumoraNav(false)" class="hidden fixed inset-0 bg-text-primary/40 z-30 lg:hidden"></div>
+    <aside id="lumora-sidebar" class="hidden lg:flex lg:flex-col fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 min-h-[1024px] bg-light-surface border-r border-border-subtle" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-gutter-md flex items-center justify-between border-b border-border-subtle shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-healing-teal flex items-center justify-center shrink-0"><svg class="w-5 h-5 text-light-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"></path></svg></div>
+          <div class="flex flex-col"><span class="font-headline text-title-md text-text-primary leading-tight">Lumora</span><span class="font-body text-label-sm text-text-muted uppercase tracking-wider">Healthcare</span></div>
+        </div>
+        <button type="button" onclick="toggleLumoraNav(false)" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-text-secondary hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <nav aria-label="Role Workspace Navigation" class="flex-1 px-3 py-gutter-md flex flex-col gap-gutter-md overflow-y-auto"><div class="flex flex-col gap-1"><p class="px-3 pb-1 text-label-sm font-body text-text-muted uppercase tracking-wider">Operating Theatre</p><a href="../ot-surgery/OT-01.html" class="flex items-center justify-between px-3 py-1.5 rounded text-label-md font-body text-text-secondary hover:bg-surface-subtle hover:text-text-primary transition-colors"><span>OT Schedule</span><span class="text-label-sm text-text-muted">OT-01</span></a><a href="../ot-surgery/OT-02.html" class="flex items-center justify-between px-3 py-1.5 rounded text-label-md font-body text-text-secondary hover:bg-surface-subtle hover:text-text-primary transition-colors"><span>Pre-Op Checklist</span><span class="text-label-sm text-text-muted">OT-02</span></a><a href="../ot-surgery/OT-03.html" class="flex items-center justify-between px-3 py-1.5 rounded text-label-md font-body text-text-secondary hover:bg-surface-subtle hover:text-text-primary transition-colors"><span>Theatre Allocation</span><span class="text-label-sm text-text-muted">OT-03</span></a><a href="../ot-surgery/OT-04.html" class="flex items-center justify-between px-3 py-1.5 rounded text-label-md font-body text-text-secondary hover:bg-surface-subtle hover:text-text-primary transition-colors"><span>Intra-Op Record</span><span class="text-label-sm text-text-muted">OT-04</span></a><a href="../ot-surgery/OT-05.html" class="flex items-center justify-between px-3 py-1.5 rounded text-label-md font-body text-text-secondary hover:bg-surface-subtle hover:text-text-primary transition-colors"><span>Post-Op Recovery</span><span class="text-label-sm text-text-muted">OT-05</span></a><a href="../ot-surgery/OT-06.html" class="flex items-center justify-between px-3 py-1.5 rounded text-label-md font-body bg-primary-tint text-primary-accessible border-l-2 border-healing-teal transition-colors"><span>Surgery Summary</span><span class="text-label-sm text-text-muted">OT-06</span></a></div></nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-light-surface border-b border-border-subtle px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button type="button" onclick="toggleLumoraNav(true)" aria-label="Open navigation" class="lg:hidden p-2 rounded border border-border-subtle text-text-secondary hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-healing-teal"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+          <div class="relative w-full max-w-md"><span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span><input type="search" aria-label="Global search" placeholder="Search patients, beds, staff, or MRN..." class="w-full pl-9 pr-4 py-2 rounded border border-border-subtle bg-soft-cloud text-body-sm focus:bg-light-surface focus:border-healing-teal focus:outline-none focus-visible:ring-2 focus-visible:ring-healing-teal"></div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="../global/GLOBAL-01.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border-subtle bg-light-surface text-label-md font-body text-text-primary hover:bg-soft-cloud"><span class="material-symbols-outlined text-[16px] text-healing-teal">location_on</span>North Campus · Main</a>
+          <a href="../global/GLOBAL-02.html" aria-label="Notifications" class="relative p-2 rounded border border-border-subtle bg-light-surface text-text-secondary hover:text-text-primary"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="w-2 h-2 rounded-full bg-warm-coral absolute top-1.5 right-1.5"></span></a>
+          <a href="../global/GLOBAL-03.html" class="px-2.5 py-1 rounded-sm bg-primary-tint text-primary-accessible text-label-md font-body hover:underline">PACU Nurse</a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md max-w-[1440px] w-full mx-auto">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-label-sm font-body text-text-muted">
+          <a href="../hospital-overview/HospitalOverviewDashboard.html" class="hover:text-primary-accessible">Lumora North</a>
+          <span aria-hidden="true">/</span>
+          <span>Operating Theatre</span>
+          <span aria-hidden="true">/</span>
+          <span class="text-text-primary">OT-06</span>
+        </nav>
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div>
+            <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-sm bg-primary-tint text-primary-accessible border border-primary-container text-label-sm font-body tabular-nums">OT-06</span><span class="text-label-md font-body text-text-muted">PACU Nurse</span></div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary mt-1">Recovery</h1>
+          </div>
+          <a href="../hospital-overview/HospitalOverviewDashboard.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-border-subtle bg-light-surface text-label-md font-body text-text-secondary hover:text-text-primary"><span class="material-symbols-outlined text-[16px]">home</span>Hospital Overview</a>
+        </section>
+        <section aria-label="Patient Identity Context" class="bg-light-surface border border-border-subtle rounded-lg px-gutter-md py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-primary-tint border border-primary-container flex items-center justify-center text-primary-accessible font-headline text-title-sm">MA</div>
+          <div>
+            <div class="flex items-center gap-2"><span class="font-headline text-title-sm text-text-primary">Mateo Alvarez</span><span class="px-2 py-0.5 rounded-sm bg-surface-subtle text-text-secondary text-label-sm font-body tabular-nums">MRN: PT-4092</span></div>
+            <p class="text-body-sm text-text-muted">44y · Male · Tenant-scoped record · Contact: +1 (555) 014-8821 (contact only)</p>
+          </div>
+        </div>
+        <div class="hidden md:flex items-center gap-2 pl-gutter-md border-l border-border-subtle text-body-sm text-text-secondary">
+          <span>Encounter: <strong class="text-text-primary tabular-nums">ENC-2026-8840</strong></span>
+          <span>·</span>
+          <span>North Campus</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-error-tint text-error-accessible border border-error-container text-label-sm font-body"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>Allergy: Penicillin</span>
+      </div>
+    </section>
+        
+        
+        <section class="bg-light-surface border border-border-subtle rounded-lg shadow-sm overflow-hidden">
+          <header class="p-gutter-md border-b border-border-subtle flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative w-64 sm:w-72"><span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2">search</span><input type="search" aria-label="Filter Recovery" placeholder="Filter recovery..." class="w-full pl-9 pr-3 py-1.5 rounded border border-border-subtle bg-soft-cloud text-body-sm focus:border-healing-teal focus:outline-none focus-visible:ring-2 focus-visible:ring-healing-teal"></div>
+              <button type="button" class="px-3 py-1.5 rounded border border-border-subtle bg-light-surface text-label-md font-body text-text-secondary hover:bg-soft-cloud">All Status</button>
+            </div>
+            <button type="button" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary text-label-md font-body focus-visible:ring-2 focus-visible:ring-healing-teal">Record PACU Vitals</button>
+          </header>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead class="bg-soft-cloud border-b border-border-subtle"><tr><th scope="col" class="px-gutter-md py-3 text-text-secondary"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-body text-label-md">PACU Bay</span><span class="material-symbols-outlined text-[14px] text-text-muted" aria-hidden="true">unfold_more</span></span></th><th scope="col" class="px-gutter-md py-3 text-text-secondary"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-body text-label-md">Patient Ref</span><span class="material-symbols-outlined text-[14px] text-text-muted" aria-hidden="true">unfold_more</span></span></th><th scope="col" class="px-gutter-md py-3 text-text-secondary"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-body text-label-md">Arrived</span><span class="material-symbols-outlined text-[14px] text-text-muted" aria-hidden="true">unfold_more</span></span></th><th scope="col" class="px-gutter-md py-3 text-text-secondary"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-body text-label-md">Vitals Status</span><span class="material-symbols-outlined text-[14px] text-text-muted" aria-hidden="true">unfold_more</span></span></th><th scope="col" class="px-gutter-md py-3 text-text-secondary"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-body text-label-md">Target Ward</span><span class="material-symbols-outlined text-[14px] text-text-muted" aria-hidden="true">unfold_more</span></span></th><th scope="col" class="px-gutter-md py-3 text-text-secondary"><span class="inline-flex items-center gap-1"><span data-design-text-token="label-md" class="font-body text-label-md">Action</span><span class="material-symbols-outlined text-[14px] text-text-muted" aria-hidden="true">unfold_more</span></span></th><th scope="col" class="px-gutter-md py-3 text-right text-text-secondary"><span data-design-text-token="label-md" class="font-body text-label-md">Action</span></th></tr></thead><tbody class="divide-y divide-border-subtle"><tr class="hover:bg-soft-cloud"><td class="px-gutter-md py-3.5 whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary tabular-nums">PACU-01</span></td><td class="px-gutter-md py-3.5 whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary tabular-nums">PT-4122 · B. O&#39;Connor</span></td><td class="px-gutter-md py-3.5 whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary tabular-nums">09:40 AM</span></td><td class="px-gutter-md py-3.5 whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary tabular-nums">Stable · Monitored</span></td><td class="px-gutter-md py-3.5 whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary tabular-nums">Surgical Ward B</span></td><td class="px-gutter-md py-3.5 whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary tabular-nums">Ready for Transfer</span></td><td class="px-gutter-md py-3.5 whitespace-nowrap text-right"><button type="button" class="text-label-md font-body text-primary-accessible hover:underline">Open</button></td></tr></tbody></table></div>
+          
+          <footer class="px-gutter-md py-2.5 border-t border-border-subtle flex flex-wrap items-center justify-between gap-2 text-body-sm text-text-muted">
+            <span class="tabular-nums">Showing 1–1 of 1 records</span>
+            <div class="inline-flex items-center gap-1"><button type="button" class="px-2.5 py-1 rounded border border-border-subtle text-label-sm">Prev</button><span class="px-2.5 py-1 rounded bg-primary-tint text-primary-accessible text-label-sm tabular-nums">1</span><button type="button" class="px-2.5 py-1 rounded border border-border-subtle text-label-sm">Next</button></div>
+          </footer>
+        </section>
+        <section aria-label="UI State &amp; Feedback Preview" class="bg-light-surface border border-border-subtle rounded-lg p-gutter-md flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-text-secondary">Interactive UI States (Empty · Loading · Error · Permission)</span>
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview UI States">
+          <button type="button" onclick="setLumoraState(&#39;OT-06&#39;,&#39;default&#39;)" class="px-2.5 py-1 rounded border border-border-subtle bg-primary-tint text-primary-accessible text-label-sm font-body focus-visible:ring-2 focus-visible:ring-healing-teal">Default</button>
+          <button type="button" onclick="setLumoraState(&#39;OT-06&#39;,&#39;empty&#39;)" class="px-2.5 py-1 rounded border border-border-subtle bg-soft-cloud text-text-secondary text-label-sm font-body hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-healing-teal">Empty</button>
+          <button type="button" onclick="setLumoraState(&#39;OT-06&#39;,&#39;error&#39;)" class="px-2.5 py-1 rounded border border-border-subtle bg-soft-cloud text-text-secondary text-label-sm font-body hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-healing-teal">Error</button>
+          <button type="button" onclick="setLumoraState(&#39;OT-06&#39;,&#39;denied&#39;)" class="px-2.5 py-1 rounded border border-border-subtle bg-soft-cloud text-text-secondary text-label-sm font-body hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-healing-teal">Restricted</button>
+        </div>
+      </div>
+      <div id="state-panel-OT-06" class="hidden p-3 rounded border border-border-subtle bg-soft-cloud text-body-sm text-text-secondary"></div>
+    </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    function toggleLumoraNav(open) {
+      var sb = document.getElementById('lumora-sidebar');
+      var bd = document.getElementById('mobile-backdrop');
+      if (!sb || !bd) return;
+      sb.classList.toggle('hidden', !open);
+      sb.classList.toggle('flex', open);
+      sb.classList.toggle('flex-col', open);
+      bd.classList.toggle('hidden', !open);
+    }
+    function setLumoraState(pid, st) {
+      var el = document.getElementById('state-panel-' + pid);
+      if (!el) return;
+      if (st === 'default') { el.classList.add('hidden'); return; }
+      el.classList.remove('hidden');
+      if (st === 'empty') el.textContent = 'Empty State: No matching records in current branch filter. Adjust filters or create a new record.';
+      else if (st === 'error') el.textContent = 'Validation / Sync Notice: Unable to complete request. Review required fields or retry connection.';
+      else if (st === 'denied') el.textContent = 'Restricted Access: Your current role or organization entitlement limits write actions on this screen.';
+    }
+  </script>
+</body></html>
