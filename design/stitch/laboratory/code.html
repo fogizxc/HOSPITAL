@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratory — Lumora Healthcare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'healing-teal': '#0D9488',
+        'trust-blue': '#0284C7',
+        'calm-mint': '#10B981',
+        'warm-coral': '#F43F5E',
+        'soft-cloud': '#F8FAFC',
+        'border-subtle': '#E2E8F0',
+        'surface-subtle': '#F1F5F9',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+        'primary-tint': '#F2FFFC',
+        'primary-container': '#B3FFF3',
+        'on-primary-container': '#003732',
+        'primary-accessible': '#006A61',
+        'secondary-tint': '#E7F2FF',
+        'secondary-container': '#CCE5FF',
+        'on-secondary-container': '#003351',
+        'secondary-accessible': '#006398',
+        'tertiary-tint': '#F4FFF6',
+        'tertiary-container': '#BEFFDB',
+        'on-tertiary-container': '#003824',
+        'tertiary-accessible': '#006C49',
+        'error-tint': '#FFECEC',
+        'error-container': '#FFDADB',
+        'on-error-container': '#67001B',
+        'error-accessible': '#BC0B3B',
+        'light-primary': '#006A61',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#006C49',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BC0B3B',
+        'light-on-error': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F8FAFC',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'kpi': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'kpi-value': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-soft-cloud text-text-primary font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-soft-cloud" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 min-h-[1024px] bg-light-surface border-r border-border-subtle" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-gutter-md flex items-center gap-3 border-b border-border-subtle shrink-0">
+        <div class="w-9 h-9 rounded bg-healing-teal flex items-center justify-center shrink-0" aria-hidden="true"><svg class="w-5 h-5 text-light-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></div>
+        <div class="flex flex-col"><span data-design-text-token="title-md" class="font-headline text-title-md text-text-primary leading-tight">Lumora</span><span data-design-text-token="label-sm" class="font-body text-label-sm text-text-muted uppercase tracking-wider">Healthcare</span></div>
+      </div>
+      <nav aria-label="Primary Navigation" class="flex-1 px-3 py-gutter-md flex flex-col gap-gutter-lg overflow-y-auto">
+        <div class="flex flex-col gap-1">
+          <p data-design-text-token="label-sm" class="font-body text-label-sm px-3 pb-1 text-text-muted uppercase tracking-wider">Clinical Operations</p>
+          <a href="../hospital-overview/HospitalOverviewDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-text-secondary hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">dashboard</span><span data-design-text-token="label-lg" class="font-body text-label-lg">Overview</span></a>
+          <a href="../patient-records/PatientRecords.html" class="flex items-center gap-3 px-3 py-2 rounded text-text-secondary hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">folder_shared</span><span data-design-text-token="label-lg" class="font-body text-label-lg">Patient Records</span></a>
+          <a href="../appointments/Appointments.html" class="flex items-center gap-3 px-3 py-2 rounded text-text-secondary hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span data-design-text-token="label-lg" class="font-body text-label-lg">Appointments</span></a>
+          <a href="../doctor-schedules/DoctorSchedules.html" class="flex items-center gap-3 px-3 py-2 rounded text-text-secondary hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">stethoscope</span><span data-design-text-token="label-lg" class="font-body text-label-lg">Doctor Schedules</span></a>
+          <a href="../ward-bed-manager/WardAndBedManager.html" class="flex items-center gap-3 px-3 py-2 rounded text-text-secondary hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">bed</span><span data-design-text-token="label-lg" class="font-body text-label-lg">Ward &amp; Bed Manager</span></a>
+        </div>
+        <div class="flex flex-col gap-1">
+          <p data-design-text-token="label-sm" class="font-body text-label-sm px-3 pb-1 text-text-muted uppercase tracking-wider">Ancillary Modules</p>
+          <a href="../pharmacy/Pharmacy.html" class="flex items-center gap-3 px-3 py-2 rounded text-text-secondary hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">medication</span><span data-design-text-token="label-lg" class="font-body text-label-lg">Pharmacy</span></a>
+          <a href="#laboratory" aria-current="page" class="flex items-center justify-between px-3 py-2 rounded bg-primary-tint text-primary-accessible border-l-2 border-healing-teal"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">biotech</span><span data-design-text-token="label-lg" class="font-body text-label-lg">Laboratory</span></span><span class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-secondary-tint text-secondary-accessible tabular-nums"><span data-design-text-token="label-sm" class="font-body text-label-sm">29</span></span></a>
+          <a href="../radiology/Radiology.html" class="flex items-center gap-3 px-3 py-2 rounded text-text-secondary hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">radiology</span><span data-design-text-token="label-lg" class="font-body text-label-lg">Radiology</span></a>
+        </div>
+        <div class="flex flex-col gap-1">
+          <p data-design-text-token="label-sm" class="font-body text-label-sm px-3 pb-1 text-text-muted uppercase tracking-wider">Administration</p>
+          <a href="../billing/Billing.html" class="flex items-center gap-3 px-3 py-2 rounded text-text-secondary hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span data-design-text-token="label-lg" class="font-body text-label-lg">Billing</span></a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3 py-2 rounded text-text-secondary hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">analytics</span><span data-design-text-token="label-lg" class="font-body text-label-lg">Analytics</span></a>
+          <a href="../administration/Administration.html" class="flex items-center gap-3 px-3 py-2 rounded text-text-secondary hover:bg-surface-subtle"><span class="material-symbols-outlined text-[20px]">admin_panel_settings</span><span data-design-text-token="label-lg" class="font-body text-label-lg">Administration</span></a>
+        </div>
+      </nav>
+      <div class="p-gutter-md border-t border-border-subtle bg-soft-cloud">
+        <div class="flex items-center justify-between"><span data-design-text-token="label-md" class="font-body text-label-md text-text-secondary">Shift Active</span><span class="inline-flex items-center gap-1.5 text-tertiary-accessible"><span class="w-2 h-2 rounded-full bg-calm-mint"></span><span data-design-text-token="label-md" class="font-body text-label-md">Day · 07:00</span></span></div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-light-surface border-b border-border-subtle px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+          <button type="button" onclick="document.getElementById(&#39;tablet-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border-subtle bg-light-surface text-text-secondary"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+          <div class="relative w-full max-w-md"><span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span><input type="search" aria-label="Global search" placeholder="Search patients, beds, staff, or MRN..." class="w-full pl-9 pr-10 py-2 rounded border border-border-subtle bg-soft-cloud text-body-sm"><span data-design-text-token="label-sm" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-sm bg-light-surface border border-border-subtle font-body text-label-sm text-text-muted absolute right-2.5 top-1/2 -translate-y-1/2">/</span></div>
+        </div>
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md shrink-0">
+          <div class="relative hidden sm:block"><div class="flex items-center gap-1.5 px-3 py-2 rounded border border-border-subtle bg-light-surface"><span class="material-symbols-outlined text-[18px] text-healing-teal">location_on</span><select aria-label="Hospital Branch" class="bg-transparent border-0 p-0 pr-5 text-label-md text-text-primary font-medium focus:ring-0"><option>North Campus · Main</option></select></div></div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="document.getElementById(&#39;quick-checkin-modal&#39;).showModal()" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg"><span class="material-symbols-outlined text-[18px]">person_add</span><span data-design-text-token="label-lg" class="hidden md:inline font-body text-label-lg">Quick Patient Check-in</span></button>
+          <div class="relative"><button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded border border-border-subtle bg-light-surface text-text-secondary"><span class="material-symbols-outlined text-[20px]">notifications</span></button><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-warm-coral ring-2 ring-light-surface"></span></div>
+          <div class="hidden sm:block h-6 w-px bg-border-subtle"></div>
+          <button type="button" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded text-left"><div class="w-8 h-8 rounded-full bg-primary-tint border border-primary-container text-primary-accessible flex items-center justify-center"><span data-design-text-token="label-md" class="font-body text-label-md">SJ</span></div><div class="hidden xl:flex flex-col"><span data-design-text-token="label-md" class="font-body text-label-md text-text-primary leading-tight">Sarah Jenkins</span><span data-design-text-token="label-sm" class="font-body text-label-sm text-text-muted leading-tight">Operations Director</span></div></button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-label-sm font-body text-text-muted"><a href="../hospital-overview/HospitalOverviewDashboard.html" class="hover:text-primary-accessible">Lumora North</a><span aria-hidden="true">/</span><span>Core Operations</span><span aria-hidden="true">/</span><span class="text-text-primary">Laboratory</span></nav>
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">Laboratory</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-0.5">Specimen tracking, analyzer queue status, and recorded report release log.</p>
+          </div>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Log Specimen</span>
+          </button>
+        </section>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="bg-light-surface border border-border-subtle rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"><span data-design-text-token="label-lg" class="font-body text-label-lg text-text-secondary">Pending Reports</span><p data-design-text-token="kpi-value" class="font-headline text-kpi-value text-secondary-accessible tabular-nums">29</p></article>
+          <article class="bg-light-surface border border-border-subtle rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"><span data-design-text-token="label-lg" class="font-body text-label-lg text-text-secondary">STAT Queue</span><p data-design-text-token="kpi-value" class="font-headline text-kpi-value text-error-accessible tabular-nums">18</p></article>
+          <article class="bg-light-surface border border-border-subtle rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"><span data-design-text-token="label-lg" class="font-body text-label-lg text-text-secondary">Released Today</span><p data-design-text-token="kpi-value" class="font-headline text-kpi-value text-tertiary-accessible tabular-nums">164</p></article>
+          <article class="bg-light-surface border border-border-subtle rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm"><span data-design-text-token="label-lg" class="font-body text-label-lg text-text-secondary">Avg Turnaround</span><p data-design-text-token="kpi-value" class="font-headline text-kpi-value text-text-primary tabular-nums">34m</p></article>
+        </section>
+
+        <section class="bg-light-surface border border-border-subtle rounded-lg shadow-sm overflow-hidden">
+          <header class="p-gutter-md border-b border-border-subtle flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-text-primary">Specimen &amp; Report Worklist</h2>
+            <span class="text-label-md font-body text-tertiary-accessible">Analyzers #1 &amp; #2 Online</span>
+          </header>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-soft-cloud border-b border-border-subtle">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-3 text-text-secondary"><span data-design-text-token="label-md" class="font-body text-label-md">Order ID</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-text-secondary"><span data-design-text-token="label-md" class="font-body text-label-md">Patient Ref</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-text-secondary"><span data-design-text-token="label-md" class="font-body text-label-md">Lab Panel</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-text-secondary"><span data-design-text-token="label-md" class="font-body text-label-md">Collected</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 text-text-secondary"><span data-design-text-token="label-md" class="font-body text-label-md">Status</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <tr class="hover:bg-soft-cloud">
+                  <td class="px-gutter-lg py-3.5 tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">LAB-9042</span></td>
+                  <td class="px-gutter-md py-3.5 tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">PT-4108 · ED Bay 4</span></td>
+                  <td class="px-gutter-md py-3.5 whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">CBC + Metabolic Panel</span></td>
+                  <td class="px-gutter-md py-3.5 tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">09:10 AM</span></td>
+                  <td class="px-gutter-lg py-3.5 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-error-tint text-error-accessible border border-error-container whitespace-nowrap"><span class="material-symbols-outlined text-[14px]">priority_high</span><span data-design-text-token="label-md" class="font-body text-label-md">STAT Priority</span></span></td>
+                </tr>
+                <tr class="hover:bg-soft-cloud">
+                  <td class="px-gutter-lg py-3.5 tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">LAB-9041</span></td>
+                  <td class="px-gutter-md py-3.5 tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">PT-4092 · Cardiology</span></td>
+                  <td class="px-gutter-md py-3.5 whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Lipid &amp; Electrolyte Panel</span></td>
+                  <td class="px-gutter-md py-3.5 tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">08:55 AM</span></td>
+                  <td class="px-gutter-lg py-3.5 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-secondary-tint text-secondary-accessible border border-secondary-container whitespace-nowrap"><span class="material-symbols-outlined text-[14px]">sync</span><span data-design-text-token="label-md" class="font-body text-label-md">Processing</span></span></td>
+                </tr>
+                <tr class="hover:bg-soft-cloud">
+                  <td class="px-gutter-lg py-3.5 tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">LAB-9038</span></td>
+                  <td class="px-gutter-md py-3.5 tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">PT-4115 · Surgical B</span></td>
+                  <td class="px-gutter-md py-3.5 whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Pre-Op Coagulation</span></td>
+                  <td class="px-gutter-md py-3.5 tabular-nums whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">08:20 AM</span></td>
+                  <td class="px-gutter-lg py-3.5 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-tertiary-tint text-tertiary-accessible border border-tertiary-container whitespace-nowrap"><span class="material-symbols-outlined text-[14px]">check_circle</span><span data-design-text-token="label-md" class="font-body text-label-md">Released</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog id="quick-checkin-modal" class="rounded-lg border border-border-subtle bg-light-surface p-0 shadow-xl max-w-md w-full backdrop:bg-text-primary/40"><header class="px-gutter-lg py-gutter-md border-b border-border-subtle flex justify-between"><h2 class="font-headline text-title-lg">Quick Patient Check-in</h2><button type="button" onclick="document.getElementById(&#39;quick-checkin-modal&#39;).close()"><span class="material-symbols-outlined">close</span></button></header><form method="dialog" class="p-gutter-lg"><input type="text" placeholder="Patient MRN" class="w-full px-3 py-2 rounded border border-border-subtle mb-4"><div class="flex justify-end gap-2"><button type="button" onclick="document.getElementById(&#39;quick-checkin-modal&#39;).close()" class="px-4 py-2 rounded border border-border-subtle">Cancel</button><button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary">Check In</button></div></form></dialog>
+  <dialog id="tablet-nav-drawer" class="m-0 mr-auto h-full max-h-none w-72 border-r border-border-subtle bg-light-surface p-0 shadow-xl backdrop:bg-text-primary/40"><header class="px-gutter-lg py-gutter-md border-b border-border-subtle flex justify-between"><h2 class="font-headline text-title-lg">Lumora Healthcare</h2><button type="button" onclick="document.getElementById(&#39;tablet-nav-drawer&#39;).close()"><span class="material-symbols-outlined">close</span></button></header><nav class="p-gutter-md flex flex-col gap-1"><a href="../hospital-overview/HospitalOverviewDashboard.html" class="px-3 py-2 rounded text-text-secondary">Overview</a><a href="#laboratory" class="px-3 py-2 rounded bg-primary-tint text-primary-accessible">Laboratory</a></nav></dialog>
+
+
+</body></html>
