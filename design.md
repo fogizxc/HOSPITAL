@@ -4,7 +4,7 @@
 **Reviewed:** 10 December 2026  
 **Project:** Lumora Healthcare — Multi-tenant Hospital Management System  
 **Screen source:** Stitch export supplied for this review  
-**Authority:** Confirmed rules in AGENTS.md and DECISION_REGISTER.md take precedence. OPEN decisions remain unresolved.
+**Authority:** `docs/build/DECISIONS.md` takes precedence. This file is the visual reference; screen behaviour comes from `docs/build/`.
 
 ## 1. Purpose and boundaries
 

@@ -1,0 +1,179 @@
+id,title,phase,route,permission,template,source
+AUTH-01,Sign In,1,/auth/sign-in,public,form,design/stitch/auth_01_sign_in/code.html
+AUTH-02,Password Reset,1,/auth/password-reset,public,form,design/stitch/auth_02_password_reset/code.html
+AUTH-03,Mfa,1,/auth/mfa,public,form,design/stitch/auth_03_mfa/code.html
+AUTH-04,Accept Invitation,1,/auth/accept-invitation,public,form,design/stitch/auth_04_accept_invitation/code.html
+CORE,Administration,1,/admin,org.read,detail,design/stitch/administration/code.html
+GLOBAL-01,Organization Branch Selector,1,/me/organization-branch-selector,authenticated,detail,design/stitch/global_01_organization_branch_selector/code.html
+GLOBAL-02,Notifications,1,/me/notifications,authenticated,detail,design/stitch/global_02_notifications/code.html
+GLOBAL-03,Profile Security,1,/me/profile-security,authenticated,detail,design/stitch/global_03_profile_security/code.html
+ORG-01,Setup Wizard,1,/settings/setup-wizard,org.update,form,design/stitch/org_01_setup_wizard/code.html
+ORG-02,Profile Branding,1,/settings/profile-branding,org.update,detail,design/stitch/org_02_profile_branding/code.html
+ORG-03,Branch List,1,/settings/branch-list,branch.manage,list,design/stitch/org_03_branch_list/code.html
+ORG-04,Branch Details Hours,1,/settings/branch-details-hours,branch.manage,detail,design/stitch/org_04_branch_details_hours/code.html
+ORG-05,Departments Rooms Counters,1,/settings/departments-rooms-counters,department.manage,detail,design/stitch/org_05_departments_rooms_counters/code.html
+ORG-07,Module Entitlements Settings,1,/settings/module-entitlements-settings,entitlement.configure,detail,design/stitch/org_07_module_entitlements_settings/code.html
+ORG-08,Users Invitations,1,/settings/users-invitations,user.invite,form,design/stitch/org_08_users_invitations/code.html
+ORG-09,Roles Permissions,1,/settings/roles-permissions,role.manage,detail,design/stitch/org_09_roles_permissions/code.html
+ORG-10,Numbering Timezone Locale,1,/settings/numbering-timezone-locale,settings.manage,detail,design/stitch/org_10_numbering_timezone_locale/code.html
+ORG-12,Integrations,1,/settings/integrations,integration.manage,detail,design/stitch/org_12_integrations/code.html
+ORG-13,Audit Viewer,1,/settings/audit-viewer,audit.read,report,design/stitch/org_13_audit_viewer/code.html
+ORG-14,Export Retention Backup Settings,1,/settings/export-retention-backup-settings,export.run,detail,design/stitch/org_14_export_retention_backup_settings/code.html
+SA-01,Platform Dashboard,1,/platform/platform-dashboard,platform.org.manage,dashboard,design/stitch/sa_01_platform_dashboard/code.html
+SA-02,Organization Directory,1,/platform/organization-directory,platform.org.manage,list,design/stitch/sa_02_organization_directory/code.html
+SA-03,Organization Detail,1,/platform/organization-detail,platform.org.manage,detail,design/stitch/sa_03_organization_detail/code.html
+SA-04,Subscription Entitlement Administration,1,/platform/subscription-entitlement-administration,platform.entitlement.manage,detail,design/stitch/sa_04_subscription_entitlement_administration/code.html
+SA-05,Platform Audit Operations,1,/platform/platform-audit-operations,platform.audit.read,detail,design/stitch/sa_05_platform_audit_operations/code.html
+CORE,Appointments,2,/appointments,appointment.read,detail,design/stitch/appointments/code.html
+CORE,Doctor Schedules,2,/schedules,schedule.read,detail,design/stitch/doctor_schedules/code.html
+CORE,Hospital Overview Dashboard,2,/overview,report.read|queue.read,dashboard,design/stitch/hospital_overview_dashboard/code.html
+CORE,Patient Records,2,/patients,patient.read,editor,design/stitch/patient_records/code.html
+FD-01,Daily Dashboard,2,/front-desk/daily-dashboard,patient.read,dashboard,design/stitch/fd_01_daily_dashboard/code.html
+FD-02,Patient Search Results,2,/front-desk/patient-search-results,patient.read,detail,design/stitch/fd_02_patient_search_results/code.html
+FD-03,New Patient Registration,2,/front-desk/new-patient-registration,patient.create,form,design/stitch/fd_03_new_patient_registration/code.html
+FD-04,Patient Profile,2,/front-desk/patient-profile,patient.read,detail,design/stitch/fd_04_patient_profile/code.html
+FD-05,Edit Contacts Demographics,2,/front-desk/edit-contacts-demographics,patient.update,form,design/stitch/fd_05_edit_contacts_demographics/code.html
+FD-06,Encounter History Timeline,2,/front-desk/encounter-history-timeline,patient.read,report,design/stitch/fd_06_encounter_history_timeline/code.html
+FD-07,Appointment Calendar,2,/front-desk/appointment-calendar,appointment.read,detail,design/stitch/fd_07_appointment_calendar/code.html
+FD-08,Create Appointment Walk In,2,/front-desk/create-appointment-walk-in,appointment.manage,form,design/stitch/fd_08_create_appointment_walk_in/code.html
+FD-09,Appointment Detail Edit Reschedule,2,/front-desk/appointment-detail-edit-reschedule,appointment.manage,form,design/stitch/fd_09_appointment_detail_edit_reschedule/code.html
+FD-10,Check In Token,2,/front-desk/check-in-token,checkin.manage,detail,design/stitch/fd_10_check_in_token/code.html
+FD-11,Doctor Department Availability,2,/front-desk/doctor-department-availability,schedule.read,detail,design/stitch/fd_11_doctor_department_availability/code.html
+FD-16,Cancellation No Show Management,2,/front-desk/cancellation-no-show-management,appointment.manage,detail,design/stitch/fd_16_cancellation_no_show_management/code.html
+ORG-06,Service Catalogue Pricing,2,/settings/service-catalogue-pricing,service.manage,list,design/stitch/org_06_service_catalogue_pricing/code.html
+DOC-01,Doctor Dashboard,3,/doctor/doctor-dashboard,encounter.manage_own,dashboard,design/stitch/doc_01_doctor_dashboard/code.html
+DOC-02,Assigned Queue,3,/doctor/assigned-queue,encounter.manage_own,queue,design/stitch/doc_02_assigned_queue/code.html
+DOC-03,Patient Pre Consultation View,3,/doctor/patient-pre-consultation-view,encounter.manage_own,detail,design/stitch/doc_03_patient_pre_consultation_view/code.html
+DOC-04,Encounter Workspace,3,/doctor/encounter-workspace,encounter.manage_own,editor,design/stitch/doc_04_encounter_workspace/code.html
+DOC-05,Permitted Clinical History,3,/doctor/permitted-clinical-history,clinical.read,report,design/stitch/doc_05_permitted_clinical_history/code.html
+DOC-06,Vitals Examination,3,/doctor/vitals-examination,vitals.record,detail,design/stitch/doc_06_vitals_examination/code.html
+DOC-07,Diagnosis Notes Editor,3,/doctor/diagnosis-notes-editor,encounter.manage_own,editor,design/stitch/doc_07_diagnosis_notes_editor/code.html
+DOC-08,Prescription Editor,3,/doctor/prescription-editor,encounter.manage_own,editor,design/stitch/doc_08_prescription_editor/code.html
+DOC-09,Prescription Review Sign,3,/doctor/prescription-review-sign,prescription.sign,editor,design/stitch/doc_09_prescription_review_sign/code.html
+DOC-12,Follow Up Referral Certificate,3,/doctor/follow-up-referral-certificate,encounter.manage_own,detail,design/stitch/doc_12_follow_up_referral_certificate/code.html
+DOC-13,Encounter Summary Close,3,/doctor/encounter-summary-close,encounter.manage_own,editor,design/stitch/doc_13_encounter_summary_close/code.html
+DOC-14,Signed Record Amendment History,3,/doctor/signed-record-amendment-history,encounter.manage_own,report,design/stitch/doc_14_signed_record_amendment_history/code.html
+ER-01,Emergency Dashboard,4,/emergency/emergency-dashboard,queue.read,dashboard,design/stitch/er_01_emergency_dashboard/code.html
+ER-02,Emergency Registration,4,/emergency/emergency-registration,er.register,form,design/stitch/er_02_emergency_registration/code.html
+ER-04,Emergency Queue,4,/emergency/emergency-queue,queue.read,queue,design/stitch/er_04_emergency_queue/code.html
+FD-12,Active Queue Overview,4,/front-desk/active-queue-overview,queue.read,dashboard,design/stitch/fd_12_active_queue_overview/code.html
+CORE,Pharmacy,5,/pharmacy,pharmacy.read,detail,design/stitch/pharmacy/code.html
+PH-01,Dashboard,5,/pharmacy/dashboard,pharmacy.read,dashboard,design/stitch/ph_01_dashboard/code.html
+PH-02,Incoming Prescription Queue,5,/pharmacy/incoming-prescription-queue,pharmacy.read,queue,design/stitch/ph_02_incoming_prescription_queue/code.html
+PH-03,Order Detail Review,5,/pharmacy/order-detail-review,pharmacy.read,editor,design/stitch/ph_03_order_detail_review/code.html
+PH-04,Medicine Catalogue,5,/pharmacy/medicine-catalogue,pharmacy.read,list,design/stitch/ph_04_medicine_catalogue/code.html
+PH-05,Medicine Formulation Detail,5,/pharmacy/medicine-formulation-detail,pharmacy.read,detail,design/stitch/ph_05_medicine_formulation_detail/code.html
+PH-06,Stock By Location,5,/pharmacy/stock-by-location,pharmacy.stock,list,design/stitch/ph_06_stock_by_location/code.html
+PH-07,Batch Expiry,5,/pharmacy/batch-expiry,pharmacy.stock,detail,design/stitch/ph_07_batch_expiry/code.html
+PH-08,Purchase Orders,5,/pharmacy/purchase-orders,pharmacy.stock,list,design/stitch/ph_08_purchase_orders/code.html
+PH-09,Goods Receiving,5,/pharmacy/goods-receiving,pharmacy.stock,form,design/stitch/ph_09_goods_receiving/code.html
+PH-10,Suppliers,5,/pharmacy/suppliers,pharmacy.stock,detail,design/stitch/ph_10_suppliers/code.html
+PH-11,Dispensing Fulfilment,5,/pharmacy/dispensing-fulfilment,pharmacy.dispense,detail,design/stitch/ph_11_dispensing_fulfilment/code.html
+PH-12,Pharmacy Invoice Checkout,5,/pharmacy/pharmacy-invoice-checkout,pharmacy.read,detail,design/stitch/ph_12_pharmacy_invoice_checkout/code.html
+PH-13,Returns Refunds,5,/pharmacy/returns-refunds,pharmacy.return,detail,design/stitch/ph_13_returns_refunds/code.html
+PH-14,Stock Transfer Adjustment,5,/pharmacy/stock-transfer-adjustment,pharmacy.stock,form,design/stitch/ph_14_stock_transfer_adjustment/code.html
+PH-15,Reports,5,/pharmacy/reports,pharmacy.read,report,design/stitch/ph_15_reports/code.html
+CORE,Billing,6,/billing,invoice.read,detail,design/stitch/billing/code.html
+FD-13,Consultation Billing Collection,6,/front-desk/consultation-billing-collection,payment.collect,form,design/stitch/fd_13_consultation_billing_collection/code.html
+FD-14,Documents Physical Handover,6,/front-desk/documents-physical-handover,document.handover,detail,design/stitch/fd_14_documents_physical_handover/code.html
+FD-15,Message Delivery Status,6,/front-desk/message-delivery-status,message.send,detail,design/stitch/fd_15_message_delivery_status/code.html
+FIN-01,Billing Dashboard,6,/billing/billing-dashboard,invoice.read,dashboard,design/stitch/fin_01_billing_dashboard/code.html
+FIN-02,Invoice List Detail,6,/billing/invoice-list-detail,invoice.read,list,design/stitch/fin_02_invoice_list_detail/code.html
+FIN-03,Invoice Creation,6,/billing/invoice-creation,invoice.read,detail,design/stitch/fin_03_invoice_creation/code.html
+FIN-04,Payment Collection,6,/billing/payment-collection,payment.collect,form,design/stitch/fin_04_payment_collection/code.html
+FIN-05,Payment Attempts Status,6,/billing/payment-attempts-status,invoice.read,detail,design/stitch/fin_05_payment_attempts_status/code.html
+FIN-06,Refund Credit Note,6,/billing/refund-credit-note,refund.request|refund.approve,form,design/stitch/fin_06_refund_credit_note/code.html
+FIN-07,Cash Shift Closing,6,/billing/cash-shift-closing,cash_session.manage,form,design/stitch/fin_07_cash_shift_closing/code.html
+FIN-08,Reconciliation,6,/billing/reconciliation,reconciliation.manage,detail,design/stitch/fin_08_reconciliation/code.html
+FIN-09,Expenses,6,/billing/expenses,expense.manage,detail,design/stitch/fin_09_expenses/code.html
+FIN-10,Reports,6,/billing/reports,report.read,report,design/stitch/fin_10_reports/code.html
+ORG-11,Document Templates,6,/settings/document-templates,template.manage,detail,design/stitch/org_11_document_templates/code.html
+HR-01,Hr Dashboard,7,/hr/hr-dashboard,employee.manage,dashboard,design/stitch/hr_01_hr_dashboard/code.html
+HR-02,Employee Directory,7,/hr/employee-directory,employee.manage,list,design/stitch/hr_02_employee_directory/code.html
+HR-03,Employee Profile,7,/hr/employee-profile,employee.manage,detail,design/stitch/hr_03_employee_profile/code.html
+HR-04,Shift Roster,7,/hr/shift-roster,employee.manage,detail,design/stitch/hr_04_shift_roster/code.html
+HR-05,Attendance Calendar List,7,/hr/attendance-calendar-list,attendance.read,list,design/stitch/hr_05_attendance_calendar_list/code.html
+HR-06,Attendance Day Punch Timeline,7,/hr/attendance-day-punch-timeline,attendance.read,detail,design/stitch/hr_06_attendance_day_punch_timeline/code.html
+HR-07,Attendance Correction,7,/hr/attendance-correction,attendance.correct|attendance.approve,detail,design/stitch/hr_07_attendance_correction/code.html
+HR-08,Device Directory,7,/hr/device-directory,attendance.device,list,design/stitch/hr_08_device_directory/code.html
+HR-09,Device Detail Sync Health,7,/hr/device-detail-sync-health,attendance.device,detail,design/stitch/hr_09_device_detail_sync_health/code.html
+HR-10,Employee Device Mapping,7,/hr/employee-device-mapping,attendance.device,detail,design/stitch/hr_10_employee_device_mapping/code.html
+HR-11,Unmapped Quarantined Punches,7,/hr/unmapped-quarantined-punches,attendance.device,detail,design/stitch/hr_11_unmapped_quarantined_punches/code.html
+HR-12,Attendance Policies,7,/hr/attendance-policies,employee.manage,detail,design/stitch/hr_12_attendance_policies/code.html
+HR-13,Leave,7,/hr/leave,employee.manage,detail,design/stitch/hr_13_leave/code.html
+HR-14,Payroll Attendance Export,7,/hr/payroll-attendance-export,attendance.export,detail,design/stitch/hr_14_payroll_attendance_export/code.html
+HR-15,Reports,7,/hr/reports,employee.manage,report,design/stitch/hr_15_reports/code.html
+CORE,Laboratory,8,/lab,lab.read,detail,design/stitch/laboratory/code.html
+CORE,Radiology,8,/radiology,radiology.read,detail,design/stitch/radiology/code.html
+DOC-10,Lab Order Composer,8,/doctor/lab-order-composer,lab_order.create,editor,design/stitch/doc_10_lab_order_composer/code.html
+DOC-11,Radiology Order Composer,8,/doctor/radiology-order-composer,radiology_order.create,editor,design/stitch/doc_11_radiology_order_composer/code.html
+LAB-01,Dashboard,8,/lab/dashboard,lab.read,dashboard,design/stitch/lab_01_dashboard/code.html
+LAB-02,Catalogue Packages,8,/lab/catalogue-packages,lab.catalogue,list,design/stitch/lab_02_catalogue_packages/code.html
+LAB-03,Incoming Orders,8,/lab/incoming-orders,lab.read,list,design/stitch/lab_03_incoming_orders/code.html
+LAB-04,Sample Collection Labels,8,/lab/sample-collection-labels,lab.collect,form,design/stitch/lab_04_sample_collection_labels/code.html
+LAB-05,Sample Worklist Status,8,/lab/sample-worklist-status,lab.read,queue,design/stitch/lab_05_sample_worklist_status/code.html
+LAB-06,Result Entry,8,/lab/result-entry,lab.result,editor,design/stitch/lab_06_result_entry/code.html
+LAB-07,Result Review Authorization,8,/lab/result-review-authorization,lab.authorize,editor,design/stitch/lab_07_result_review_authorization/code.html
+LAB-08,Report Preview Delivery,8,/lab/report-preview-delivery,lab.read,editor,design/stitch/lab_08_report_preview_delivery/code.html
+LAB-09,Reagents Consumables,8,/lab/reagents-consumables,lab.read,detail,design/stitch/lab_09_reagents_consumables/code.html
+LAB-10,Reports Analytics,8,/lab/reports-analytics,lab.read,report,design/stitch/lab_10_reports_analytics/code.html
+RAD-01,Dashboard,8,/radiology/dashboard,radiology.read,dashboard,design/stitch/rad_01_dashboard/code.html
+RAD-02,Modality Catalogue,8,/radiology/modality-catalogue,radiology.read,list,design/stitch/rad_02_modality_catalogue/code.html
+RAD-03,Imaging Schedule,8,/radiology/imaging-schedule,radiology.schedule,detail,design/stitch/rad_03_imaging_schedule/code.html
+RAD-04,Orders,8,/radiology/orders,radiology.read,list,design/stitch/rad_04_orders/code.html
+RAD-05,Technician Worklist,8,/radiology/technician-worklist,radiology.acquire,queue,design/stitch/rad_05_technician_worklist/code.html
+RAD-06,Study Image Association,8,/radiology/study-image-association,radiology.read,detail,design/stitch/rad_06_study_image_association/code.html
+RAD-07,Radiologist Report,8,/radiology/radiologist-report,radiology.report,editor,design/stitch/rad_07_radiologist_report/code.html
+RAD-08,Report Review Sign,8,/radiology/report-review-sign,radiology.authorize,editor,design/stitch/rad_08_report_review_sign/code.html
+RAD-09,Report Delivery,8,/radiology/report-delivery,radiology.read,editor,design/stitch/rad_09_report_delivery/code.html
+RAD-10,Analytics,8,/radiology/analytics,radiology.read,report,design/stitch/rad_10_analytics/code.html
+CORE,Ward Bed Manager,9,/wards,ward.manage|admission.read,detail,design/stitch/ward_bed_manager/code.html
+ER-03,Human Authored Triage,9,/emergency/human-authored-triage,er.triage,detail,design/stitch/er_03_human_authored_triage/code.html
+ICU-01,Icu Dashboard,9,/icu/icu-dashboard,nursing.manage,dashboard,design/stitch/icu_01_icu_dashboard/code.html
+ICU-02,Bed Monitoring Record,9,/icu/bed-monitoring-record,nursing.manage,editor,design/stitch/icu_02_bed_monitoring_record/code.html
+ICU-03,Observations,9,/icu/observations,nursing.manage,detail,design/stitch/icu_03_observations/code.html
+INS-01,Payer Directory,9,/insurance/payer-directory,insurance.manage,list,design/stitch/ins_01_payer_directory/code.html
+INS-02,Coverage,9,/insurance/coverage,insurance.manage,detail,design/stitch/ins_02_coverage/code.html
+INS-03,Preauthorization,9,/insurance/preauthorization,insurance.manage,detail,design/stitch/ins_03_preauthorization/code.html
+INS-04,Claim Submission,9,/insurance/claim-submission,insurance.manage,detail,design/stitch/ins_04_claim_submission/code.html
+INS-05,Query Tracking,9,/insurance/query-tracking,insurance.manage,detail,design/stitch/ins_05_query_tracking/code.html
+INS-06,Settlement,9,/insurance/settlement,insurance.manage,detail,design/stitch/ins_06_settlement/code.html
+INV-01,Inventory Dashboard,9,/inventory/inventory-dashboard,inventory.read,dashboard,design/stitch/inv_01_inventory_dashboard/code.html
+INV-02,Item Catalogue,9,/inventory/item-catalogue,inventory.read,list,design/stitch/inv_02_item_catalogue/code.html
+INV-03,Stock By Location,9,/inventory/stock-by-location,inventory.read,list,design/stitch/inv_03_stock_by_location/code.html
+INV-04,Vendors,9,/inventory/vendors,inventory.read,detail,design/stitch/inv_04_vendors/code.html
+INV-05,Requisition,9,/inventory/requisition,inventory.read,detail,design/stitch/inv_05_requisition/code.html
+INV-06,Purchase Order,9,/inventory/purchase-order,inventory.read,detail,design/stitch/inv_06_purchase_order/code.html
+INV-07,Receiving,9,/inventory/receiving,inventory.read,form,design/stitch/inv_07_receiving/code.html
+INV-08,Transfer,9,/inventory/transfer,inventory.read,detail,design/stitch/inv_08_transfer/code.html
+INV-09,Stock Adjustment,9,/inventory/stock-adjustment,inventory.read,form,design/stitch/inv_09_stock_adjustment/code.html
+INV-10,Asset Maintenance,9,/inventory/asset-maintenance,inventory.read,detail,design/stitch/inv_10_asset_maintenance/code.html
+IPD-01,Admissions Dashboard,9,/ipd/admissions-dashboard,admission.read,dashboard,design/stitch/ipd_01_admissions_dashboard/code.html
+IPD-02,Admission Create,9,/ipd/admission-create,admission.read,form,design/stitch/ipd_02_admission_create/code.html
+IPD-03,Admission Detail,9,/ipd/admission-detail,admission.read,detail,design/stitch/ipd_03_admission_detail/code.html
+IPD-04,Ward Room Bed Directory,9,/ipd/ward-room-bed-directory,admission.read,list,design/stitch/ipd_04_ward_room_bed_directory/code.html
+IPD-05,Bed Board,9,/ipd/bed-board,admission.read,queue,design/stitch/ipd_05_bed_board/code.html
+IPD-06,Transfer,9,/ipd/transfer,admission.read,detail,design/stitch/ipd_06_transfer/code.html
+IPD-07,Progress Notes,9,/ipd/progress-notes,admission.read,detail,design/stitch/ipd_07_progress_notes/code.html
+IPD-08,Inpatient Billing,9,/ipd/inpatient-billing,admission.read,detail,design/stitch/ipd_08_inpatient_billing/code.html
+IPD-09,Discharge Planning,9,/ipd/discharge-planning,admission.read,detail,design/stitch/ipd_09_discharge_planning/code.html
+IPD-10,Discharge Summary,9,/ipd/discharge-summary,admission.read,detail,design/stitch/ipd_10_discharge_summary/code.html
+NUR-01,Nursing Dashboard,9,/nursing/nursing-dashboard,nursing.manage,dashboard,design/stitch/nur_01_nursing_dashboard/code.html
+NUR-02,Shift Assignment,9,/nursing/shift-assignment,nursing.manage,detail,design/stitch/nur_02_shift_assignment/code.html
+NUR-03,Patient Task List,9,/nursing/patient-task-list,nursing.manage,list,design/stitch/nur_03_patient_task_list/code.html
+NUR-04,Vitals,9,/nursing/vitals,vitals.record,detail,design/stitch/nur_04_vitals/code.html
+NUR-05,Medication Administration,9,/nursing/medication-administration,medication.administer,detail,design/stitch/nur_05_medication_administration/code.html
+NUR-06,Notes Handover,9,/nursing/notes-handover,nursing.manage,detail,design/stitch/nur_06_notes_handover/code.html
+NUR-07,Care Plan,9,/nursing/care-plan,nursing.manage,detail,design/stitch/nur_07_care_plan/code.html
+OT-01,Ot Dashboard,9,/ot/ot-dashboard,ot.manage,dashboard,design/stitch/ot_01_ot_dashboard/code.html
+OT-02,Schedule,9,/ot/schedule,ot.manage,detail,design/stitch/ot_02_schedule/code.html
+OT-03,Procedure Detail,9,/ot/procedure-detail,ot.manage,detail,design/stitch/ot_03_procedure_detail/code.html
+OT-04,Pre Op Checklist,9,/ot/pre-op-checklist,ot.manage,list,design/stitch/ot_04_pre_op_checklist/code.html
+OT-05,Surgical Anaesthesia Record,9,/ot/surgical-anaesthesia-record,ot.manage,editor,design/stitch/ot_05_surgical_anaesthesia_record/code.html
+OT-06,Recovery,9,/ot/recovery,ot.manage,detail,design/stitch/ot_06_recovery/code.html
+CORE,Analytics,10,/analytics,report.read,report,design/stitch/analytics/code.html
+PAT-PORTAL-01,Appointment List Booking,10,/portal/appointment-list-booking,portal.self,list,design/stitch/pat_portal_01_appointment_list_booking/code.html
+PAT-PORTAL-02,Appointment Detail,10,/portal/appointment-detail,portal.self,detail,design/stitch/pat_portal_02_appointment_detail/code.html
+PAT-PORTAL-03,Documents,10,/portal/documents,portal.self,detail,design/stitch/pat_portal_03_documents/code.html
+PAT-PORTAL-04,Profile Contact Consent,10,/portal/profile-contact-consent,portal.self,detail,design/stitch/pat_portal_04_profile_contact_consent/code.html
+PAT-PORTAL-05,Payment History,10,/portal/payment-history,portal.self,report,design/stitch/pat_portal_05_payment_history/code.html
