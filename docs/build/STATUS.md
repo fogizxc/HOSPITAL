@@ -14,4 +14,4 @@
 | 11 Hardening | not started |
 
 **Next slice:** Phase 1, slice 1.
-**Known gaps:** none yet.
+**Known gaps:** openapi.yaml v2.0.0 has all phase 2-11 operations, but loose `obj`/`Generic` bodies must be tightened per slice (see docs/build/phases/README_CONTRACTS.md).

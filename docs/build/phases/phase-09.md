@@ -14,7 +14,7 @@ Run as five sub-phases, one session group each: 9a beds+IPD, 9b nursing+triage+I
 - Claims: status never implies payment; settlement is recorded as a payment with method `bank`.
 
 ## Endpoints
-Resources `/beds /admissions /care-tasks /medication-administrations /emergency-visits/{id}/triage /procedures /inventory/{items,balances,movements} /procurements /assets /payers /coverages /claims`; state changes as commands. Write them into openapi.yaml before each sub-phase.
+Resources `/beds /admissions /care-tasks /medication-administrations /emergency-visits/{id}/triage /procedures /inventory/{items,balances,movements} /procurements /assets /payers /coverages /claims`; state changes as commands. Contracts for all of them already exist in openapi.yaml (v2.0.0); refine request bodies marked `obj` as each sub-phase is built, then regenerate types.
 
 ## Done when
 No bed or theatre double use under concurrency; no negative stock; MAR duplicate refused; claim totals reconcile with invoices.
