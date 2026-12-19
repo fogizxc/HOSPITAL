@@ -18,3 +18,5 @@ Resources `/beds /admissions /care-tasks /medication-administrations /emergency-
 
 ## Done when
 No bed or theatre double use under concurrency; no negative stock; MAR duplicate refused; claim totals reconcile with invoices.
+
+Security: apply `docs/build/security/CONTROLS.md`; list the SEC controls and proving tests in the PR.

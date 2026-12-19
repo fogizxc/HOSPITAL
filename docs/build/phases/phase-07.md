@@ -16,3 +16,5 @@ HR-09: rotate key, last seen, backlog. HR-11: map then reprocess. HR-14: period 
 
 ## Done when
 Replay, offline backlog, clock drift, overnight and two-device cases pass; raw punches unchanged by corrections.
+
+Security: apply `docs/build/security/CONTROLS.md` and the rows for this phase in `docs/build/security/SCHEMA_ADDITIONS.md`; list the SEC controls and proving tests in the PR.

@@ -26,3 +26,5 @@ All endpoints for this phase are already in `openapi.yaml`.
 
 ## Done when
 Every endpoint has permission, validation and isolation tests; suspended member loses access at once; repeated POST with the same key creates one row; audit rows exist for every admin change; a new developer can run `docker compose up && pnpm dev` from the README.
+
+Security: apply `docs/build/security/CONTROLS.md` and the rows for this phase in `docs/build/security/SCHEMA_ADDITIONS.md`; list the SEC controls and proving tests in the PR.

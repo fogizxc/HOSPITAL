@@ -19,3 +19,5 @@
 
 ## Done when
 Every test in BILLING.md passes; sandbox payment and refund succeed on both gateways; Marathi/Hindi names and 3-page invoices render correctly; a failed PDF or message never changes money or clinical data.
+
+Security: apply `docs/build/security/CONTROLS.md`; list the SEC controls and proving tests in the PR.

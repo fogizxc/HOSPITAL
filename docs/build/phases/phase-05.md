@@ -17,3 +17,5 @@ PH-11: batch picker per line, partial and unavailable choices. PH-12: method cas
 
 ## Done when
 Two concurrent dispenses never drive stock below zero; redelivered event creates no second order; disabled module creates nothing; ledger sum equals balance.
+
+Security: apply `docs/build/security/CONTROLS.md`; list the SEC controls and proving tests in the PR.

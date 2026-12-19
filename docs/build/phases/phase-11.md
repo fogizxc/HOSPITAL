@@ -10,3 +10,5 @@
 
 ## Done when
 No open critical or high finding; restore meets RPO/RTO; every SCREEN_MAP row is implemented or recorded as removed. The people-only items in `docs/build/README.md` are signed off by the owner.
+
+Security: apply `docs/build/security/CONTROLS.md` and the rows for this phase in `docs/build/security/SCHEMA_ADDITIONS.md`; list the SEC controls and proving tests in the PR.
