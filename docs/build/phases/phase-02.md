@@ -21,3 +21,5 @@ Fee and tax are copied from the service by the server. Check-in creates exactly 
 
 ## Done when
 EMQ-001…014 pass; 20 parallel bookings of one slot give exactly one success; duplicate check-in is idempotent; front desk cannot read clinical data.
+
+Security: apply `docs/build/security/CONTROLS.md` and the rows for this phase in `docs/build/security/SCHEMA_ADDITIONS.md`; list the SEC controls and proving tests in the PR.

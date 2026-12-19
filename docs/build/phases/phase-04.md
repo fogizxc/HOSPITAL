@@ -15,3 +15,5 @@ ER-02: unknown-patient toggle, arrival mode, approximate age, sex. ER-01: counts
 
 ## Done when
 Queue overview matches each doctor queue after reload; temporary patient can be merged with history intact; SSE reconnect refetches.
+
+Security: apply `docs/build/security/CONTROLS.md`; list the SEC controls and proving tests in the PR.

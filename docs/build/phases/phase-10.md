@@ -10,3 +10,5 @@
 
 ## Done when
 Tests prove a portal user cannot reach another patient by ID guessing; unsigned or unreleased records never appear; guardian revocation is immediate.
+
+Security: apply `docs/build/security/CONTROLS.md`; list the SEC controls and proving tests in the PR.

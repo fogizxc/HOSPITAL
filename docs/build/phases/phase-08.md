@@ -17,3 +17,5 @@ LAB-06: fields generated from test parameters, not fixed analytes. RAD-06: uploa
 
 ## Done when
 Unauthorised technician cannot release; released report immutable; disabled module blocks orders; doctor sees only released reports.
+
+Security: apply `docs/build/security/CONTROLS.md`; list the SEC controls and proving tests in the PR.

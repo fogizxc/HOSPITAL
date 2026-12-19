@@ -7,9 +7,12 @@ Multi-tenant hospital management SaaS. You build it one phase at a time.
 2. `docs/build/phases/phase-NN.md` for that phase — it lists every other file you need.
 Do not read the whole repository. Never open `design/stitch/**/code.html` unless the phase file or a layout question requires that one screen; `docs/build/screens/phase-NN.md` already holds its content.
 
+## Security (binding)
+Read `docs/build/security/README.md`, then only `CONTROLS.md` and `TENANT_ISOLATION.md` each slice. In every PR list the `SEC-xx` controls the slice touches and the tests proving them. If a control cannot be met, stop and report it.
+
 ## Order of authority
 1. `docs/build/DECISIONS.md`
-2. `docs/build/` (architecture, conventions, RBAC, billing, schema, phase files)
+2. `docs/build/security/` and `docs/build/` (architecture, conventions, RBAC, billing, schema, phase files)
 3. Domain and workflow specs in `docs/03-*`, `docs/04-*`, `docs/09-business-rules/`
 4. Screens (layout and wording only; they are mockups, not behaviour)
 Where an older spec says OPEN or PROPOSED, `DECISIONS.md` settles it. If two sources still conflict, stop that slice and report both paths.

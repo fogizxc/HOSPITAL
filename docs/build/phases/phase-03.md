@@ -19,3 +19,5 @@ Signing requires: own encounter, verified credential, explicit `confirm: true` w
 
 ## Done when
 Signed content cannot change by API or SQL; unverified doctor cannot sign; concurrent edits give CONFLICT; another doctor cannot open the encounter without `clinical.read`; admin roles get 403.
+
+Security: apply `docs/build/security/CONTROLS.md` and the rows for this phase in `docs/build/security/SCHEMA_ADDITIONS.md`; list the SEC controls and proving tests in the PR.
